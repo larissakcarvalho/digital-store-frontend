@@ -7,11 +7,6 @@ Loja virtual demonstrativa desenvolvida com React e Vite, com layout adaptável 
 - **Aplicação publicada:** [frontend-projeto-scne.vercel.app](https://frontend-projeto-scne.vercel.app)
 - **API publicada:** [store-backend-projeto.vercel.app](https://store-backend-projeto.vercel.app) ([código da API](https://github.com/larissakcarvalho/digital-store-api) · [documentação](https://store-backend-projeto.vercel.app/api-docs))
 - **Repositório:** [larissakcarvalho/digital-store-frontend](https://github.com/larissakcarvalho/digital-store-frontend)
-- **Pull request da entrega:** [PR #1 — Implementa aplicação Digital Store em React](https://github.com/larissakcarvalho/digital-store-frontend/pull/1) — mesclado na branch `main`.
-- **Ajuste de rotas para publicação:** [PR #3](https://github.com/larissakcarvalho/digital-store-frontend/pull/3) — mesclado na branch `main`.
-- **Organização do projeto e documentação:** [PR #5](https://github.com/larissakcarvalho/digital-store-frontend/pull/5) — mesclado na branch `main`.
-- **Integração com APIs e atualização visual:** [PR #6](https://github.com/larissakcarvalho/digital-store-frontend/pull/6) — mesclado na branch `main`; publicação atualizada.
-- **Finalização da documentação:** [PR #8](https://github.com/larissakcarvalho/digital-store-frontend/pull/8) — mesclado na branch `main`.
 - **Deploy:** configurado em um único projeto Vercel, [frontend-projeto-scne](https://vercel.com/larissakcarvalho/frontend-projeto-scne), conectado à branch `main`. A aplicação publicada e os previews de PR usam esse projeto.
 - **Documentação-base:** [projeto-digital-store](https://github.com/digitalcollegebr/projeto-digital-store)
 - **Referência visual:** [Figma — Drip Store](https://www.figma.com/design/cfb4F7ZXMFQmvmTn3PKI4z/DRIP-STORE---DIGITAL-COLLEGE?node-id=22-30)
@@ -27,7 +22,7 @@ Loja virtual demonstrativa desenvolvida com React e Vite, com layout adaptável 
 
    ```bash
    git clone https://github.com/larissakcarvalho/digital-store-frontend.git
-   cd frontend-projeto
+   cd digital-store-frontend
    ```
 
 2. Instale as dependências:
