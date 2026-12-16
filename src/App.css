@@ -2843,3 +2843,24 @@
     transition-duration: .01ms !important;
   }
 }
+
+
+.institutional-page {
+  max-width: 760px;
+  padding-top: 48px;
+  padding-bottom: 64px;
+}
+
+.institutional-page h1 {
+  margin: 8px 0 20px;
+}
+
+.institutional-page p {
+  margin-bottom: 16px;
+  color: #474747;
+  line-height: 1.7;
+}
+
+.institutional-page .button {
+  margin-top: 12px;
+}
