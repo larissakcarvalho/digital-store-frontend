@@ -1,17 +1,17 @@
-# Digital Store
+![Digital Store — loja virtual responsiva](docs/banner.svg)
 
 Loja virtual demonstrativa desenvolvida com React e Vite, com layout adaptável para computadores e dispositivos móveis.
 
 ## Links do projeto
 
 - **Aplicação publicada:** [frontend-projeto-scne.vercel.app](https://frontend-projeto-scne.vercel.app)
-- **API publicada:** [store-backend-projeto.vercel.app](https://store-backend-projeto.vercel.app)
-- **Repositório:** [larissakcarvalho/frontend-projeto](https://github.com/larissakcarvalho/frontend-projeto)
-- **Pull request da entrega:** [PR #1 — Implementa aplicação Digital Store em React](https://github.com/larissakcarvalho/frontend-projeto/pull/1) — mesclado na branch `main`.
-- **Ajuste de rotas para publicação:** [PR #3](https://github.com/larissakcarvalho/frontend-projeto/pull/3) — mesclado na branch `main`.
-- **Organização do projeto e documentação:** [PR #5](https://github.com/larissakcarvalho/frontend-projeto/pull/5) — mesclado na branch `main`.
-- **Integração com APIs e atualização visual:** [PR #6](https://github.com/larissakcarvalho/frontend-projeto/pull/6) — mesclado na branch `main`; publicação atualizada.
-- **Finalização da documentação:** [PR #8](https://github.com/larissakcarvalho/frontend-projeto/pull/8) — mesclado na branch `main`.
+- **API publicada:** [store-backend-projeto.vercel.app](https://store-backend-projeto.vercel.app) ([código da API](https://github.com/larissakcarvalho/digital-store-api) · [documentação](https://store-backend-projeto.vercel.app/api-docs))
+- **Repositório:** [larissakcarvalho/digital-store-frontend](https://github.com/larissakcarvalho/digital-store-frontend)
+- **Pull request da entrega:** [PR #1 — Implementa aplicação Digital Store em React](https://github.com/larissakcarvalho/digital-store-frontend/pull/1) — mesclado na branch `main`.
+- **Ajuste de rotas para publicação:** [PR #3](https://github.com/larissakcarvalho/digital-store-frontend/pull/3) — mesclado na branch `main`.
+- **Organização do projeto e documentação:** [PR #5](https://github.com/larissakcarvalho/digital-store-frontend/pull/5) — mesclado na branch `main`.
+- **Integração com APIs e atualização visual:** [PR #6](https://github.com/larissakcarvalho/digital-store-frontend/pull/6) — mesclado na branch `main`; publicação atualizada.
+- **Finalização da documentação:** [PR #8](https://github.com/larissakcarvalho/digital-store-frontend/pull/8) — mesclado na branch `main`.
 - **Deploy:** configurado em um único projeto Vercel, [frontend-projeto-scne](https://vercel.com/larissakcarvalho/frontend-projeto-scne), conectado à branch `main`. A aplicação publicada e os previews de PR usam esse projeto.
 - **Documentação-base:** [projeto-digital-store](https://github.com/digitalcollegebr/projeto-digital-store)
 - **Referência visual:** [Figma — Drip Store](https://www.figma.com/design/cfb4F7ZXMFQmvmTn3PKI4z/DRIP-STORE---DIGITAL-COLLEGE?node-id=22-30)
@@ -26,7 +26,7 @@ Loja virtual demonstrativa desenvolvida com React e Vite, com layout adaptável 
 1. Clone o repositório e acesse a pasta do projeto:
 
    ```bash
-   git clone https://github.com/larissakcarvalho/frontend-projeto.git
+   git clone https://github.com/larissakcarvalho/digital-store-frontend.git
    cd frontend-projeto
    ```
 
@@ -69,7 +69,7 @@ A aplicação não integra autenticação ou processamento real de pagamentos; c
 
 ### Publicação e validação da integração
 
-A integração foi publicada na branch `main` em 6 de novembro de 2026 no commit [`d13cade`](https://github.com/larissakcarvalho/frontend-projeto/commit/d13cade863bf4066a2b601e4aea44f70b2d5acf3). A compilação e o lint foram executados localmente, e o site publicado foi verificado carregando os oito produtos do catálogo do backend, inclusive a página de detalhes de um produto. O catálogo de demonstração continua disponível como fallback quando a API não responde.
+A integração foi publicada na branch `main` em 6 de novembro de 2026 no commit [`d13cade`](https://github.com/larissakcarvalho/digital-store-frontend/commit/d13cade863bf4066a2b601e4aea44f70b2d5acf3). A compilação e o lint foram executados localmente, e o site publicado foi verificado carregando os oito produtos do catálogo do backend, inclusive a página de detalhes de um produto. O catálogo de demonstração continua disponível como fallback quando a API não responde.
 
 ## Estrutura do código
 
