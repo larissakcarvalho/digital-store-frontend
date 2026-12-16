@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { formatPrice } from '../data/products'
+import { colorName, formatPrice } from '../data/products'
 import Icon from './Icon.jsx'
 import Logo from './Logo.jsx'
 import miniCart from '../../assets/mini-cart.svg'
@@ -19,6 +19,7 @@ export default function Header({
   cartOpen,
   setCartOpen,
   updateQuantity,
+  removeFromCart,
 }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
@@ -65,11 +66,11 @@ export default function Header({
             <div className="account-links">
               <a className="account-link" href="/cadastro" onClick={(event) => {
                 event.preventDefault()
-                setNotice('Cadastro demonstrativo: autenticação não configurada.')
+                setNotice('Loja de demonstração: o cadastro ainda não está disponível.')
               }}>Cadastre-se</a>
               <a className="account-login" href="/login" onClick={(event) => {
                 event.preventDefault()
-                setNotice('Login demonstrativo: autenticação não configurada.')
+                setNotice('Loja de demonstração: o login ainda não está disponível.')
               }}>Entrar</a>
             </div>
             <button
@@ -88,7 +89,7 @@ export default function Header({
               <button
                 type="button"
                 className="icon-button cart-button"
-                aria-label={`Sacola, ${cartCount} itens`}
+                aria-label={cartCount === 1 ? 'Sacola, 1 item' : `Sacola, ${cartCount} itens`}
                 aria-expanded={cartOpen}
                 onClick={() => setCartOpen(!cartOpen)}
               >
@@ -114,13 +115,16 @@ export default function Header({
                             <div className="cart-item-info">
                               <strong>{item.product.name}</strong>
                               {item.size && <span>Tamanho {item.size}</span>}
-                              {item.color && <span>Cor {item.color} <i className="cart-color-swatch" style={{ backgroundColor: item.color }} /></span>}
+                              {item.color && <span>Cor: {colorName(item.color)} <i className="cart-color-swatch" style={{ backgroundColor: item.color }} /></span>}
                               <span>{formatPrice(item.product.price)}</span>
                               <div className="quantity-control">
                                 <button type="button" aria-label="Diminuir quantidade" onClick={() => updateQuantity(item.key, -1)}>−</button>
                                 <span>{item.quantity}</span>
                                 <button type="button" aria-label="Aumentar quantidade" onClick={() => updateQuantity(item.key, 1)}>+</button>
                               </div>
+                              <button type="button" className="cart-remove" aria-label={`Remover ${item.product.name} da sacola`} onClick={() => removeFromCart(item.key)}>
+                                Remover
+                              </button>
                             </div>
                           </div>
                         ))}
@@ -129,7 +133,7 @@ export default function Header({
                         <span>Subtotal</span>
                         <strong>{formatPrice(cartItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0))}</strong>
                       </div>
-                      <button className="button button-primary cart-checkout" type="button" onClick={() => setNotice('Checkout demonstrativo: sua sacola está pronta!')}>
+                      <button className="button button-primary cart-checkout" type="button" onClick={() => setNotice('Loja de demonstração: o pagamento ainda não está disponível. Sua sacola ficou salva neste navegador.')}>
                         Continuar compra
                       </button>
                     </>
@@ -152,16 +156,16 @@ export default function Header({
           <a className={route === '/products?categoria=Todos' || route === '/produtos?categoria=Todos' ? 'active' : ''} href="/products?categoria=Todos" onClick={(event) => handleNavigate(event, '/products?categoria=Todos')}>Categorias</a>
           <a href="/pedidos" onClick={(event) => {
             event.preventDefault()
-            setNotice('Entre em contato para consultar seus pedidos.')
+            setNotice('Loja de demonstração: a área de pedidos ainda não está disponível.')
             setMenuOpen(false)
           }}>Meus Pedidos</a>
           <div className="mobile-nav-account">
             <button type="button" onClick={() => {
-              setNotice('Cadastro demonstrativo: autenticação não configurada.')
+              setNotice('Loja de demonstração: o cadastro ainda não está disponível.')
               setMenuOpen(false)
             }}>Cadastre-se</button>
             <button type="button" onClick={() => {
-              setNotice('Login demonstrativo: autenticação não configurada.')
+              setNotice('Loja de demonstração: o login ainda não está disponível.')
               setMenuOpen(false)
             }}>Entrar</button>
           </div>

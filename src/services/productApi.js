@@ -6,9 +6,15 @@ const API_BASE_URL = (import.meta.env.VITE_API_URL || (
 async function fetchJson(path, signal) {
   const response = await fetch(`${API_BASE_URL}${path}`, { signal })
   if (!response.ok) {
-    throw new Error(`A solicitação à API falhou (HTTP ${response.status}).`)
+    throw new Error('O catálogo online está indisponível no momento.')
   }
-  return response.json()
+  try {
+    return await response.json()
+  } catch {
+    // A resposta não veio em JSON (ex.: página HTML): trata como indisponível,
+    // sem expor a mensagem técnica do navegador para a visitante.
+    throw new Error('O catálogo online está indisponível no momento.')
+  }
 }
 
 function mapProduct(product, categoriesById) {

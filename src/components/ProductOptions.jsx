@@ -1,3 +1,5 @@
+import { colorName } from '../data/products'
+
 export default function ProductOptions({
   title,
   options,
@@ -16,7 +18,7 @@ export default function ProductOptions({
     <div className={`size-selector${shape === 'circle' ? ' color-selector' : ''}`}>
       <div className="size-title">
         <strong>{title}</strong>
-        {shape === 'circle' && <span>{value}</span>}
+        {shape === 'circle' && <span>{colorName(value)}</span>}
         {action}
       </div>
       <div className={optionClassName} role="group" aria-label={title}>
@@ -29,7 +31,7 @@ export default function ProductOptions({
               ...(type === 'color' ? { backgroundColor: option } : {}),
               ...(shape === 'square' ? { borderRadius: radius } : {}),
             }}
-            aria-label={type === 'color' ? `${title}: ${option}` : undefined}
+            aria-label={type === 'color' ? `${title}: ${colorName(option)}` : undefined}
             aria-pressed={value === option}
             aria-describedby={error ? describedBy : undefined}
             onClick={() => onChange(option)}

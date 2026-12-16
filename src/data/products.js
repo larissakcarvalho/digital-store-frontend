@@ -21,7 +21,7 @@ export const products = [
     colors: ['#e9e7e3', '#252525', '#8b684d'],
     sizes: [38, 39, 40, 41, 42, 43],
     image: '/produc-image-4.jpeg',
-    images: ['/produc-image-4.jpeg', '/product-thumb-3.jpeg', '/produc-image-2.jpeg'],
+    images: ['/produc-image-4.jpeg'],
     description:
       'O clássico que acompanha qualquer caminho. Confortável, versátil e feito para entrar na sua rotina sem esforço.',
     badge: '25% OFF',
@@ -39,7 +39,7 @@ export const products = [
     colors: ['#d5dfe7', '#e5c5bf', '#333333'],
     sizes: [37, 38, 39, 40, 41, 42],
     image: '/home-slide-8.jpeg',
-    images: ['/home-slide-8.jpeg', '/produc-image-5.jpeg', '/product-thumb-5.jpeg'],
+    images: ['/home-slide-8.jpeg'],
     description:
       'Leveza e resposta a cada passo. Um tênis pensado para seus treinos, corridas e novos recordes.',
     badge: 'NOVO',
@@ -57,7 +57,7 @@ export const products = [
     colors: ['#d9d2c7', '#393837'],
     sizes: [38, 39, 40, 41, 42, 43],
     image: '/produc-image-2.jpeg',
-    images: ['/produc-image-2.jpeg', '/product-thumb-3.jpeg', '/produc-image-4.jpeg'],
+    images: ['/produc-image-2.jpeg'],
     description:
       'Design urbano e acabamento premium para deixar seu visual pronto em qualquer ocasião.',
     badge: '',
@@ -75,7 +75,7 @@ export const products = [
     colors: ['#dce4e7', '#d8c8bf'],
     sizes: [37, 38, 39, 40, 41, 42],
     image: '/produc-image-5.jpeg',
-    images: ['/produc-image-5.jpeg', '/home-slide-7.jpeg', '/product-thumb-5.jpeg'],
+    images: ['/produc-image-5.jpeg'],
     description:
       'Amortecimento macio, visual contemporâneo e conforto para ir mais longe todos os dias.',
     badge: '15% OFF',
@@ -147,7 +147,7 @@ export const products = [
     colors: ['#ded9d2', '#465c4d'],
     sizes: [38, 39, 40, 41, 42, 43],
     image: '/produc-image-1.jpeg',
-    images: ['/produc-image-1.jpeg', '/product-thumb-1.jpeg', '/product-thumb-2.jpeg'],
+    images: ['/produc-image-1.jpeg'],
     description:
       'Inspirado nas quadras e feito para a cidade. Uma silhueta retrô com conforto de hoje.',
     badge: '',
@@ -159,3 +159,17 @@ export const formatPrice = (price) =>
     style: 'currency',
     currency: 'BRL',
   }).format(price)
+
+const colorNames = {
+  '#e9e7e3': 'Off-white', '#252525': 'Preto', '#8b684d': 'Marrom',
+  '#d5dfe7': 'Azul claro', '#e5c5bf': 'Rosa claro', '#333333': 'Grafite',
+  '#d9d2c7': 'Bege', '#393837': 'Cinza escuro', '#dce4e7': 'Cinza azulado',
+  '#d8c8bf': 'Areia', '#e6e2dc': 'Cru', '#202020': 'Preto', '#d7b8aa': 'Rosé',
+  '#bfc4c2': 'Cinza claro', '#d8c9b9': 'Bege claro', '#272727': 'Preto',
+  '#8b735e': 'Caramelo', '#ded9d2': 'Off-white', '#465c4d': 'Verde musgo',
+}
+
+export const colorName = (color) => {
+  if (!color) return ''
+  return colorNames[color.toLowerCase()] || color
+}

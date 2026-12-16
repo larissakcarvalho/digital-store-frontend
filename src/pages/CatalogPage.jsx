@@ -133,7 +133,7 @@ export default function CatalogPage({ products, categories, selectedCategory, se
           <button type="button" className="button button-primary filter-apply" onClick={() => setMobileFilters(false)}>Aplicar filtros</button>
         </aside>
         <Section
-          title={`${filteredProducts.length} produtos encontrados`}
+          title={filteredProducts.length === 1 ? '1 produto encontrado' : `${filteredProducts.length} produtos encontrados`}
           titleAlign="left"
           className="catalog-results"
         >
