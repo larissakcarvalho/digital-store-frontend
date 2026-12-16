@@ -1,5 +1,5 @@
 const API_BASE_URL = (import.meta.env.VITE_API_URL || (
-  import.meta.env.DEV ? '/api' : 'https://store-backend-projeto.vercel.app'
+  import.meta.env.DEV ? '/api' : 'https://backend-store-projeto.vercel.app'
 ))
   .replace(/\/+$/, '')
 
