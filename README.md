@@ -2,6 +2,10 @@
 
 Loja virtual demonstrativa desenvolvida com React e Vite, com layout adaptável para computadores e dispositivos móveis.
 
+![Página de produtos da Digital Store, com o catálogo carregado da API](docs/screenshot.svg)
+
+*Página de produtos: o catálogo vem da API conectada ao banco (modelo demonstrativo para portfólio).*
+
 ## Links do projeto
 
 - **Aplicação publicada:** [frontend-projeto-scne.vercel.app](https://frontend-projeto-scne.vercel.app)
