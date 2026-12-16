@@ -5,6 +5,7 @@ import CatalogPage from './pages/CatalogPage.jsx'
 import Footer from './components/Footer.jsx'
 import Header from './components/Header.jsx'
 import HomePage from './pages/HomePage.jsx'
+import InstitutionalPage, { institutionalPaths } from './pages/InstitutionalPage.jsx'
 import ProductPage from './pages/ProductPage.jsx'
 import Layout from './pages/Layout.jsx'
 import './App.css'
@@ -163,6 +164,8 @@ function App() {
       addToCart={addToCart}
       setNotice={setNotice}
     />
+  ) : institutionalPaths.includes(routePath) ? (
+    <InstitutionalPage path={routePath} navigate={navigate} />
   ) : routePath === '/' ? (
     <HomePage products={products} navigate={navigate} collectionLink={collectionLink} addToCart={addToCart} />
   ) : (
