@@ -13,7 +13,7 @@ export default function ProductCard({ product, navigate, addToCart }) {
         <span className="quick-view">Ver produto <Icon name="arrow" size={16} /></span>
       </a>
       <div className="product-card-info">
-        <span className="product-category">{product.category}</span>
+        <span className="product-category">{product.type && product.type !== product.category ? `${product.category} · ${product.type}` : product.category}</span>
         <a href={productPath} onClick={(event) => navigate(event, productPath)} className="product-name">{product.name}</a>
         {Number.isFinite(product.rating) && (
           <div className="product-card-rating" aria-label={`Avaliação ${product.rating.toFixed(1)} de 5`}>

@@ -19,7 +19,16 @@ function App() {
     const params = new URLSearchParams(window.location.search)
     return params.get('filter') || params.get('q') || ''
   })
-  const [cartItems, setCartItems] = useState([])
+  const [cartItems, setCartItems] = useState(() => {
+    try {
+      const saved = JSON.parse(window.localStorage.getItem('digital-store.cart.v1') || '[]')
+      return Array.isArray(saved)
+        ? saved.filter((item) => item?.key && item?.product?.id && item.quantity > 0)
+        : []
+    } catch {
+      return []
+    }
+  })
   const [cartOpen, setCartOpen] = useState(false)
   const [notice, setNotice] = useState('')
 
@@ -37,13 +46,13 @@ function App() {
         setCategories(apiCategories.length ? ['Todos', ...apiCategories] : localCategories)
         setCatalogState({ status: 'api', count: apiProducts.length })
       })
-      .catch((error) => {
+      .catch(() => {
         if (controller.signal.aborted && !timedOut) return
         setProducts(localProducts)
         setCategories(localCategories)
         setCatalogState({
           status: 'fallback',
-          message: timedOut ? 'A conexão com o catálogo excedeu o tempo limite.' : error.message,
+          message: timedOut ? 'A conexão com o catálogo demorou demais.' : 'O catálogo online está indisponível no momento.',
         })
       })
       .finally(() => window.clearTimeout(timeout))
@@ -64,6 +73,14 @@ function App() {
     window.addEventListener('popstate', syncRoute)
     return () => window.removeEventListener('popstate', syncRoute)
   }, [])
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('digital-store.cart.v1', JSON.stringify(cartItems))
+    } catch {
+      // Sem armazenamento disponível, a sacola continua funcionando na sessão.
+    }
+  }, [cartItems])
 
   useEffect(() => {
     if (!notice) return undefined
@@ -90,6 +107,18 @@ function App() {
   const selectedProduct = products.find((product) => product.id === productId)
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0)
   const isCatalog = routePath === '/produtos' || routePath === '/products'
+  const isNotFound = !isCatalog && !selectedProduct && routePath !== '/'
+
+  useEffect(() => {
+    const base = 'Digital Store'
+    document.title = isNotFound
+      ? `Página não encontrada | ${base}`
+      : selectedProduct
+        ? `${selectedProduct.name} | ${base}`
+        : isCatalog
+          ? `Produtos | ${base}`
+          : `${base} | Seu próximo passo começa aqui`
+  }, [isCatalog, isNotFound, selectedProduct])
 
   const submitSearch = (event) => {
     event.preventDefault()
@@ -123,6 +152,10 @@ function App() {
     )
   }
 
+  const removeFromCart = (key) => {
+    setCartItems((items) => items.filter((item) => item.key !== key))
+  }
+
   const collectionLink = (category = 'Todos') =>
     `/produtos${category === 'Todos' ? '' : `?categoria=${encodeURIComponent(category)}`}`
 
@@ -142,6 +175,7 @@ function App() {
       cartOpen={cartOpen}
       setCartOpen={setCartOpen}
       updateQuantity={updateQuantity}
+      removeFromCart={removeFromCart}
     />
   )
 
@@ -182,6 +216,7 @@ function App() {
       overlayOpen={cartOpen}
       onDismissOverlay={() => setCartOpen(false)}
     >
+      {!isNotFound && (
       <div className={`catalog-status catalog-status-${catalogState.status}`} role="status" aria-live="polite">
         {catalogState.status === 'loading' && <span>Conectando ao catálogo de produtos...</span>}
         {catalogState.status === 'api' && (
@@ -191,11 +226,12 @@ function App() {
         )}
         {catalogState.status === 'fallback' && (
           <>
-            <span>Não foi possível carregar a API ({catalogState.message}). Exibindo o catálogo local de demonstração.</span>
+            <span>{catalogState.message} Exibindo o catálogo de demonstração.</span>
             <button type="button" onClick={() => setCatalogAttempt((attempt) => attempt + 1)}>Tentar novamente</button>
           </>
         )}
       </div>
+      )}
       {page}
     </Layout>
   )
