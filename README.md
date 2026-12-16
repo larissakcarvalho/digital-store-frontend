@@ -5,7 +5,7 @@ Loja virtual demonstrativa desenvolvida com React e Vite, com layout adaptável 
 ## Links do projeto
 
 - **Aplicação publicada:** [frontend-projeto-scne.vercel.app](https://frontend-projeto-scne.vercel.app)
-- **API publicada:** [store-backend-projeto.vercel.app](https://store-backend-projeto.vercel.app) ([código da API](https://github.com/larissakcarvalho/digital-store-api) · [documentação](https://store-backend-projeto.vercel.app/api-docs))
+- **API publicada:** [backend-store-projeto.vercel.app](https://backend-store-projeto.vercel.app) ([código da API](https://github.com/larissakcarvalho/digital-store-api) · [documentação](https://backend-store-projeto.vercel.app/api-docs))
 - **Repositório:** [larissakcarvalho/digital-store-frontend](https://github.com/larissakcarvalho/digital-store-frontend)
 - **Deploy:** configurado em um único projeto Vercel, [frontend-projeto-scne](https://vercel.com/larissakcarvalho/frontend-projeto-scne), conectado à branch `main`. A aplicação publicada e os previews de PR usam esse projeto.
 - **Documentação-base:** [projeto-digital-store](https://github.com/digitalcollegebr/projeto-digital-store)
@@ -49,14 +49,14 @@ Loja virtual demonstrativa desenvolvida com React e Vite, com layout adaptável 
 
 ## Integração com API
 
-O catálogo consulta a API própria em `https://store-backend-projeto.vercel.app`:
+O catálogo consulta a API própria em `https://backend-store-projeto.vercel.app`:
 
 - `GET /v1/product/search?limit=-1` carrega todos os produtos habilitados.
 - `GET /v1/category/search?limit=-1` carrega as categorias.
 
 O adaptador em `src/services/productApi.js` converte a resposta do backend para o formato usado pelos componentes da loja: as categorias são resolvidas pelos IDs; `price` e `price_with_discount` alimentam os preços atual e original; as imagens e opções são extraídas das associações de produto. Caminhos de imagem servidos pelo backend em `/media/` são convertidos em URLs absolutas. Busca por texto, categoria, preço e ordenação são aplicadas no cliente aos dados carregados.
 
-Em desenvolvimento, o Vite encaminha `/api` para a API publicada para evitar bloqueios de CORS. Para apontar a aplicação a outro ambiente, defina `VITE_API_URL` antes de iniciar ou compilar o Vite (por exemplo, `http://localhost:3000`). Sem essa configuração, a compilação de produção utiliza `https://store-backend-projeto.vercel.app`.
+Em desenvolvimento, o Vite encaminha `/api` para a API publicada para evitar bloqueios de CORS. Para apontar a aplicação a outro ambiente, defina `VITE_API_URL` antes de iniciar ou compilar o Vite (por exemplo, `http://localhost:3000`). Sem essa configuração, a compilação de produção utiliza `https://backend-store-projeto.vercel.app`.
 
 Se a API estiver indisponível, a loja informa o problema e continua com os produtos locais de demonstração de `src/data/products.js`, oferecendo uma opção para tentar novamente. Imagens remotas e fontes tipográficas também dependem de conexão com a internet. A integração é somente de leitura e não realiza pedidos.
 
