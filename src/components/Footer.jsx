@@ -32,7 +32,15 @@ export default function Footer({ navigate }) {
         <InformationList title="Ajuda" informations={helpInformation} navigate={navigate} />
         <div className="footer-column footer-contact"><strong>Fale com a gente</strong><span>Seg a sex, das 9h às 18h</span><a href="mailto:oi@digitalstore.com.br">oi@digitalstore.com.br</a><span>(11) 4002-8922</span></div>
       </div>
-      <div className="footer-bottom"><span>© {currentYear} Digital Store. Todos os direitos reservados.</span><span>Feito para acompanhar você.</span></div>
+      <div className="footer-bottom">
+        <span>© {currentYear} Digital Store. Todos os direitos reservados. · © 2026 Larissa Carvalho</span>
+        <span>
+          <a href="https://www.linkedin.com/in/larissa-carvalho-b77b4a1a2" target="_blank" rel="noreferrer">LinkedIn</a>
+          {' · '}
+          <a href="https://muse.ai/s/site-portfolio-pessoal-xmxe6xwxaxixg8emxo/tltco81BxSHwxtWLnH7hP29PLrcnF0A7_-RHNXl0rl8" target="_blank" rel="noreferrer">Portfólio</a>
+          {' · Feito para acompanhar você.'}
+        </span>
+      </div>
     </footer>
   )
 }

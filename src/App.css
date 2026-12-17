@@ -1246,12 +1246,24 @@
 .footer-bottom {
   display: flex;
   min-height: 48px;
+  flex-wrap: wrap;
+  gap: 6px 16px;
   align-items: center;
   justify-content: space-between;
   padding: 0 max(5.5vw, calc((100vw - 1176px) / 2));
   border-top: 1px solid #414141;
   color: #a3a3a3;
   font-size: 9px;
+}
+
+.footer-bottom a {
+  color: #d6d6d6;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer-bottom a:hover {
+  color: #fff;
 }
 
 .catalog-page {
