@@ -101,3 +101,32 @@ npm run preview
 
 - **Integrante:** Larissa Kelly de Carvalho.
 - **Prazo informado:** 20/11/2026.
+
+## Autora
+
+**Larissa Carvalho** — desenvolvedora full-stack (React, Node.js e APIs REST), de Jaguaruana/CE.
+
+Este repositório é um fork do projeto-base [projeto-digital-store](https://github.com/digitalcollegebr/projeto-digital-store), da **Digital College**, com referência visual do [Figma — Drip Store](https://www.figma.com/design/cfb4F7ZXMFQmvmTn3PKI4z/DRIP-STORE---DIGITAL-COLLEGE?node-id=22-30). A base e a referência visual são da Digital College; a assinatura da autora cobre a implementação dela neste fork.
+
+O que a Larissa construiu nesta implementação:
+
+- A loja em React e Vite: início, catálogo com busca/filtros/ordenação, detalhes do produto e sacola, com navegação adaptável para computador e celular.
+- A integração de leitura com a API própria ([digital-store-api](https://github.com/larissakcarvalho/digital-store-api)), incluindo o adaptador que converte a resposta do backend para os componentes da loja e o catálogo local de demonstração como fallback quando a API não responde.
+- A publicação na Vercel ([frontend-projeto-scne.vercel.app](https://frontend-projeto-scne.vercel.app)) e a documentação deste README.
+
+Cadastro, login e compra são demonstrativos, para portfólio: não há autenticação nem pagamento reais.
+
+## Contato
+
+- **GitHub:** [github.com/larissakcarvalho](https://github.com/larissakcarvalho)
+- **LinkedIn:** [linkedin.com/in/larissa-carvalho-b77b4a1a2](https://www.linkedin.com/in/larissa-carvalho-b77b4a1a2)
+- **Instagram:** [@dev.larissakcarvalho](https://www.instagram.com/dev.larissakcarvalho)
+- **E-mail:** [larissak.decarvalho@gmail.com](mailto:larissak.decarvalho@gmail.com)
+- **Portfólio:** [site-portfolio-pessoal](https://muse.ai/s/site-portfolio-pessoal-xmxe6xwxaxixg8emxo/tltco81BxSHwxtWLnH7hP29PLrcnF0A7_-RHNXl0rl8)
+- **Loja no ar:** [frontend-projeto-scne.vercel.app](https://frontend-projeto-scne.vercel.app)
+
+## Licença
+
+Este repositório **não tem arquivo de licença**, e o projeto-base da Digital College ([projeto-digital-store](https://github.com/digitalcollegebr/projeto-digital-store)) também não publica uma licença. Sem uma licença no projeto-base, não há concessão para relicenciar o código-base ou o design de referência em nome da autora — por isso nenhum `LICENSE` (MIT ou outro) foi adicionado aqui.
+
+A assinatura © 2026 Larissa Carvalho cobre a implementação dela neste fork (o código e a documentação que ela escreveu). O uso, a cópia ou a redistribuição do projeto por terceiros dependem de autorização dos respectivos detentores de direitos, incluindo a Digital College quanto ao projeto-base e à referência visual. Este é um projeto demonstrativo de portfólio e estudo.
