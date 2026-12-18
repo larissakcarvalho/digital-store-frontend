@@ -1,3 +1,11 @@
+/**
+ * Página de detalhe de um produto.
+ *
+ * Junta galeria de imagens e caixa de compra (BuyBox) e mantém aqui o estado
+ * da escolha (tamanho, cor, quantidade, imagem ativa), porque ele só importa
+ * nesta página. O App remonta esta página a cada produto (key pelo id), então
+ * as escolhas sempre começam do zero ao abrir outro produto.
+ */
 import { useState } from 'react'
 import BuyBox from '../components/BuyBox.jsx'
 import Gallery from '../components/Gallery.jsx'
@@ -11,6 +19,8 @@ export default function ProductPage({ product, products, navigate, addToCart, se
   const [activeImage, setActiveImage] = useState(0)
   const [quantity, setQuantity] = useState(1)
   const [sizeError, setSizeError] = useState(false)
+  // Recomendados: mesma categoria, sem o próprio produto, no máximo 4 para
+  // fechar a página sem virar outra listagem completa.
   const similarProducts = products.filter((item) => item.id !== product.id && item.category === product.category).slice(0, 4)
   const galleryImages = (product.images?.length ? product.images : [product.image])
     .map((image, index) => ({
@@ -18,10 +28,16 @@ export default function ProductPage({ product, products, navigate, addToCart, se
       alt: `${product.name} — imagem ${index + 1}`,
     }))
 
+  // Mantém o índice da galeria dentro dos limites ao navegar pelas setas.
   const selectImage = (index) => {
     setActiveImage(Math.max(0, Math.min(galleryImages.length - 1, index)))
   }
 
+  /**
+   * Valida a escolha antes de adicionar à sacola.
+   * Produto com grade de tamanhos exige tamanho selecionado; sem isso, marca
+   * o erro no seletor em vez de adicionar um item incompleto à sacola.
+   */
   const handleAdd = () => {
     // Impede a inclusão de produtos com grade de tamanhos sem uma opção escolhida.
     if (product.sizes.length && !selectedSize) {

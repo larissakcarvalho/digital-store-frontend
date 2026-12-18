@@ -1,8 +1,17 @@
+/**
+ * Cartão de produto das listagens (home, catálogo e recomendados).
+ *
+ * Resume o produto (imagem, selo, categoria/tipo, avaliação se houver, preço
+ * e parcelamento) e leva à página de detalhe. A imagem usa loading="lazy"
+ * porque listagens têm muitos cards e nem todos aparecem na primeira tela.
+ */
 import { formatPrice } from '../data/products'
 import Icon from './Icon.jsx'
 
 export default function ProductCard({ product, navigate, addToCart }) {
   const productPath = `/product/${product.id}`
+  // Produto com tamanho/cor não pode ir direto para a sacola pelo card:
+  // o botão vira "Escolher opções" e leva ao detalhe para completar a escolha.
   const hasOptions = product.sizes.length > 0 || product.colors.length > 0
 
   return (

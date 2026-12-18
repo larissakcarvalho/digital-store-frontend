@@ -1,3 +1,11 @@
+<!--
+  Página HTML única da SPA (Single Page Application): o React monta toda a
+  loja dentro de #root, e o Vite injeta o bundle a partir de /src/main.jsx.
+  As meta tags abaixo (description, Open Graph e Twitter Card) existem para
+  buscadores e para a prévia do link quando ele é compartilhado; elas também
+  registram que a loja foi desenvolvida a partir do projeto-base da
+  Digital College, sem atribuir a base à autora do fork.
+-->
 <!doctype html>
 <html lang="pt-BR">
   <head>
@@ -19,6 +27,7 @@
     <title>Digital Store | Seu próximo passo começa aqui</title>
   </head>
   <body>
+    <!-- Ponto de montagem do React: sem este elemento a aplicação não renderiza. -->
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

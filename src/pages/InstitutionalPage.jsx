@@ -1,3 +1,11 @@
+/**
+ * Páginas institucionais e de ajuda (sobre, privacidade, termos etc.).
+ *
+ * São textos fixos guardados num mapa por caminho: uma única página genérica
+ * renderiza qualquer um deles, e institutionalPaths (as chaves do mapa) é o
+ * que o App usa para reconhecer essas rotas. Os textos deixam claro que a
+ * loja é demonstrativa: nenhuma venda, coleta de dados ou entrega real.
+ */
 const pages = {
   '/sobre': {
     eyebrow: 'INSTITUCIONAL',
@@ -46,8 +54,15 @@ const pages = {
   },
 }
 
+// Caminhos reconhecidos como institucionais, derivados do mapa acima para
+// nunca dessincronizarem da lista de textos existentes.
 export const institutionalPaths = Object.keys(pages)
 
+/**
+ * Renderiza o texto institucional do caminho atual.
+ * Caminho desconhecido retorna null e o App cai na página não encontrada;
+ * a página de contato ganha links externos da autora além do texto.
+ */
 export default function InstitutionalPage({ path, navigate }) {
   const page = pages[path]
   if (!page) return null

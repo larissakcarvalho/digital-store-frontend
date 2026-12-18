@@ -1,7 +1,26 @@
+/*
+ * Estilos da loja (layout e componentes).
+ *
+ * Arquivo único, organizado por blocos na ordem em que aparecem na tela:
+ * cabeçalho/sacola, hero, benefícios, coleções, cards de produto, banner,
+ * newsletter, rodapé, catálogo, detalhe do produto e, no fim, os ajustes
+ * responsivos e de movimento reduzido. As cores vêm dos tokens de
+ * index.css. A referência visual é a do projeto-base da Digital College;
+ * os ajustes responsivos e de acessibilidade são da implementação do fork.
+ * Ao mexer aqui, lembre que regras repetidas mais abaixo (inclusive fora de
+ * media query) sobrescrevem as anteriores de mesma especificidade.
+ */
+
+/* Raiz da loja: overflow escondido evita rolagem horizontal por elementos
+   decorativos do hero que vazam da tela. */
 .store {
   overflow: hidden;
 }
 
+/*
+ * Cabeçalho
+ * Faixa superior, busca, conta, sacola (popover) e navegação principal.
+ */
 .topline {
   min-height: 36px;
   padding: 0 max(5.5vw, calc((100vw - 1240px) / 2));
@@ -170,6 +189,7 @@
   position: relative;
 }
 
+/* Popover da sacola: flutua sobre o conteúdo, ancorado no ícone. */
 .cart-popover {
   position: absolute;
   z-index: 12;
@@ -316,6 +336,7 @@
   background: transparent;
 }
 
+/* Navegação principal; o sublinhado marca a página atual (a.active). */
 .main-nav {
   display: flex;
   min-height: 48px;
@@ -353,6 +374,10 @@
   content: '';
 }
 
+/*
+ * Hero da home
+ * Chamada principal com galeria de destaques ao lado.
+ */
 .hero-section {
   position: relative;
   display: grid;
@@ -387,6 +412,7 @@
   line-height: .99;
 }
 
+/* Faixa que informa se o catálogo veio da API ou do fallback local. */
 .catalog-status {
   display: flex;
   min-height: 34px;
@@ -426,6 +452,7 @@
   line-height: 1.75;
 }
 
+/* Botões: base comum e variantes primária, de alerta e clara. */
 .button {
   display: inline-flex;
   min-height: 49px;
@@ -516,6 +543,7 @@
   align-self: stretch;
 }
 
+/* Galeria do hero: palco, círculo decorativo, legenda e controles. */
 .hero-gallery {
   position: absolute;
   inset: 0;
@@ -567,6 +595,7 @@
   animation: gallery-slide-in .24s ease both;
 }
 
+/* Animação de entrada do slide conforme a direção da troca. */
 @keyframes gallery-slide-in {
   from {
     opacity: .65;
@@ -680,6 +709,7 @@
   height: 18px;
 }
 
+/* Indicadores (pontinhos) da galeria do hero. */
 .hero-dots {
   position: absolute;
   bottom: 20px;
@@ -705,6 +735,10 @@
   background: var(--accent);
 }
 
+/*
+ * Benefícios
+ * Faixa de frete/troca/parcelamento logo abaixo do hero.
+ */
 .benefits-strip {
   display: flex;
   min-height: 98px;
@@ -747,6 +781,10 @@
   font-size: 10px;
 }
 
+/*
+ * Seções e coleções
+ * Largura máxima e respiro lateral padrão das seções; títulos e cartões de coleção.
+ */
 .section-wrap {
   max-width: 1240px;
   margin-right: auto;
@@ -885,6 +923,10 @@
   border-radius: 50%;
 }
 
+/*
+ * Produtos
+ * Grade e cartões de produto usados na home, no catálogo e nos recomendados.
+ */
 .featured-section {
   padding-top: 87px;
   padding-bottom: 89px;
@@ -939,6 +981,7 @@
   color: white;
 }
 
+/* "Ver produto" aparece sobre a imagem no hover/foco do card. */
 .quick-view {
   position: absolute;
   right: 10px;
@@ -1047,6 +1090,10 @@
   color: var(--accent);
 }
 
+/*
+ * Banner promocional
+ * Bloco de destaque com imagem e chamada para uma coleção.
+ */
 .promo-banner {
   display: grid;
   min-height: 370px;
@@ -1116,6 +1163,10 @@
   text-align: right;
 }
 
+/*
+ * Newsletter
+ * Convite de cadastro demonstrativo ao fim da home.
+ */
 .newsletter-section {
   display: flex;
   min-height: 245px;
@@ -1167,6 +1218,10 @@
   font-size: 13px;
 }
 
+/*
+ * Rodapé
+ * Marca, colunas de links, contato e barra de assinatura.
+ */
 .site-footer {
   background: #1f1f1f;
   color: #eee;
@@ -1266,6 +1321,10 @@
   color: #fff;
 }
 
+/*
+ * Catálogo
+ * Trilha de navegação, título, ordenação, filtros laterais e resultados.
+ */
 .catalog-page {
   padding-top: 28px;
   padding-bottom: 90px;
@@ -1375,6 +1434,7 @@
   font-weight: 600;
 }
 
+/* Grupo de filtros (categoria/preço) com contagem por opção. */
 .filter-group {
   display: flex;
   flex-direction: column;
@@ -1468,6 +1528,7 @@
   height: clamp(190px, 22vw, 260px);
 }
 
+/* Estado vazio do catálogo e página não encontrada. */
 .no-results {
   display: flex;
   min-height: 380px;
@@ -1496,6 +1557,10 @@
   margin-top: 20px;
 }
 
+/*
+ * Detalhe do produto
+ * Galeria com miniaturas à esquerda e caixa de compra à direita.
+ */
 .product-detail {
   padding-top: 28px;
   padding-bottom: 48px;
@@ -1689,6 +1754,7 @@
   font-size: 10px;
 }
 
+/* Seletores de tamanho (quadrados) e cor (círculos) e erro de validação. */
 .size-selector {
   margin-top: 25px;
 }
@@ -1822,6 +1888,7 @@
   font-size: 9px;
 }
 
+/* Recomendados ao fim do detalhe. */
 .related-section {
   padding-top: 40px;
 }
@@ -1835,6 +1902,7 @@
   text-align: center;
 }
 
+/* Aviso temporário (toast) e utilitário só para leitores de tela. */
 .toast {
   position: fixed;
   z-index: 20;
@@ -1873,6 +1941,10 @@
   }
 }
 
+/*
+ * Responsivo — tablet (até 900px)
+ * Grades com menos colunas, hero e catálogo mais compactos.
+ */
 @media (max-width: 900px) {
   .header-main {
     gap: 22px;
@@ -1928,6 +2000,10 @@
   }
 }
 
+/*
+ * Responsivo — celular (até 640px)
+ * Menu e busca viram gavetas, filtros do catálogo viram drawer e as grades empilham.
+ */
 @media (max-width: 640px) {
   .catalog-status {
     flex-wrap: wrap;
@@ -2464,6 +2540,10 @@
   }
 }
 
+/*
+ * Refinos visuais
+ * Ajustes posteriores de hero, categorias rápidas, cards e gavetas; por virem depois no arquivo, vencem as regras anteriores de mesma especificidade.
+ */
 .hero-section {
   background:
     radial-gradient(circle at 82% 45%, #f7d8e6 0, #f7d8e6 21%, transparent 21.2%),
@@ -2494,6 +2574,7 @@
   color: #9c3d7a;
 }
 
+/* Atalhos rápidos por categoria (ícone + nome). */
 .quick-categories {
   padding-top: 40px;
 }
@@ -2659,12 +2740,14 @@
   margin-top: 16px;
 }
 
+/* Ajuste das categorias rápidas em telas médias. */
 @media (max-width: 900px) {
   .quick-category-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+/* Ajustes finais de celular sobre os refinos acima. */
 @media (max-width: 640px) {
   .hero-section {
     background:
@@ -2845,6 +2928,10 @@
   }
 }
 
+/*
+ * Movimento reduzido
+ * Respeita quem prefere menos animação no sistema: transições e animações praticamente desligadas.
+ */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -2857,6 +2944,10 @@
 }
 
 
+/*
+ * Páginas institucionais
+ * Coluna de texto estreita e legível para sobre/privacidade/termos/ajuda.
+ */
 .institutional-page {
   max-width: 760px;
   padding-top: 48px;

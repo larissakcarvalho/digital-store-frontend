@@ -1,15 +1,35 @@
+/**
+ * Página de catálogo: listagem de produtos com busca, filtros e ordenação.
+ *
+ * Categoria e termo de busca chegam pela URL (props vindas do App), para o
+ * link poder ser compartilhado; já faixa de preço e ordenação são estado
+ * local da página, pois são refinamentos passageiros da visita. A filtragem
+ * acontece no cliente sobre o catálogo já carregado, o que mantém a resposta
+ * imediata sem novas chamadas à API a cada clique.
+ */
 import { useMemo, useState } from 'react'
 import FilterGroup from '../components/FilterGroup.jsx'
 import Icon from '../components/Icon.jsx'
 import ProductListing from '../components/ProductListing.jsx'
 import Section from '../components/Section.jsx'
 
+// Faixas de preço dos filtros. minExclusive evita sobreposição nas bordas:
+// R$ 200 pertence só à primeira faixa, R$ 400 só à segunda.
 const priceOptions = [
   { label: 'Até R$ 200', value: '0-200', min: 0, max: 200 },
   { label: 'R$ 200 a R$ 400', value: '200-400', min: 200, max: 400, minExclusive: true },
   { label: 'Acima de R$ 400', value: '400+', min: 400, max: Infinity, minExclusive: true },
 ]
 
+/**
+ * Lista os produtos que passam por categoria + busca + preço, ordenados.
+ *
+ * A busca ignora acentos e maiúsculas ("tenis" encontra "Tênis") e procura
+ * em nome, categoria e tipo. Ordenar por avaliação usa rating, que só os
+ * produtos locais têm; os da API (rating null) vão para o fim nessa ordem.
+ * No mobile, os filtros viram uma gaveta (drawer) aberta pelo botão
+ * "Filtrar", com fundo clicável para fechar.
+ */
 export default function CatalogPage({ products, categories, selectedCategory, searchTerm, navigate, collectionLink }) {
   const [sortBy, setSortBy] = useState('relevance')
   const [mobileFilters, setMobileFilters] = useState(false)
@@ -37,6 +57,7 @@ export default function CatalogPage({ products, categories, selectedCategory, se
     return matching
   }, [products, selectedCategory, searchTerm, sortBy, priceRanges])
 
+// Liga/desliga uma faixa de preço; nenhuma faixa marcada = sem filtro.
   const togglePriceRange = (range) => {
     setPriceRanges((selected) =>
       selected.includes(range)
@@ -105,6 +126,9 @@ export default function CatalogPage({ products, categories, selectedCategory, se
               <Icon name="close" size={20} />
             </button>
           </div>
+          {/* Categoria é radio (escolha única) e navega para a URL da
+              categoria, mantendo o filtro compartilhável; preço é checkbox
+              porque várias faixas podem valer ao mesmo tempo. */}
           <FilterGroup
             title="Categoria"
             inputType="radio"

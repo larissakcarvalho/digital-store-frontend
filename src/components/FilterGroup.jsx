@@ -1,3 +1,12 @@
+/**
+ * Grupo de filtros do catálogo (categorias em radio, preços em checkbox).
+ *
+ * Usa fieldset/legend para o grupo ter nome acessível e inputs nativos para
+ * teclado e leitores de tela funcionarem sem código extra. É controlado:
+ * recebe os valores selecionados e avisa onChange a cada clique; quem filtra
+ * de fato é a CatalogPage. A contagem ao lado da categoria ajuda a pessoa a
+ * não entrar num filtro vazio.
+ */
 export default function FilterGroup({
   title,
   inputType = 'checkbox',

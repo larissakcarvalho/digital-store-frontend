@@ -1,7 +1,16 @@
+/**
+ * Rodapé da loja com links institucionais, de ajuda e da autora.
+ *
+ * As listas de links apontam para as páginas institucionais (ver
+ * InstitutionalPage) e navegam pela SPA; os links sociais e de portfólio são
+ * externos e abrem em nova aba. A assinatura registra a autora do fork sem
+ * apagar a referência à loja/projeto-base.
+ */
 import instagramIcon from '../../assets/instagram.svg'
 import InformationList from './InformationList.jsx'
 import Logo from './Logo.jsx'
 
+// Ano corrente calculado na carga para o © não ficar desatualizado.
 const currentYear = new Date().getFullYear()
 
 const institutionalInformation = [
