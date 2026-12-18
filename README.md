@@ -11,7 +11,6 @@ Loja virtual demonstrativa desenvolvida com React e Vite, com layout adaptável 
 - **Aplicação publicada:** [frontend-projeto-scne.vercel.app](https://frontend-projeto-scne.vercel.app)
 - **API publicada:** [backend-store-projeto.vercel.app](https://backend-store-projeto.vercel.app) ([código da API](https://github.com/larissakcarvalho/digital-store-api) · [documentação](https://backend-store-projeto.vercel.app/api-docs))
 - **Repositório:** [larissakcarvalho/digital-store-frontend](https://github.com/larissakcarvalho/digital-store-frontend)
-- **Deploy:** configurado em um único projeto Vercel, [frontend-projeto-scne](https://vercel.com/larissakcarvalho/frontend-projeto-scne), conectado à branch `main`. A aplicação publicada e os previews de PR usam esse projeto.
 - **Documentação-base:** [projeto-digital-store](https://github.com/digitalcollegebr/projeto-digital-store)
 - **Referência visual:** [Figma — Drip Store](https://www.figma.com/design/cfb4F7ZXMFQmvmTn3PKI4z/DRIP-STORE---DIGITAL-COLLEGE?node-id=22-30)
 
@@ -80,7 +79,7 @@ A integração foi publicada na branch `main` em 6 de novembro de 2026 no commit
 
 ## Backend
 
-A API REST com Express, MySQL, Sequelize, migrations, autenticação JWT e documentação Swagger fica em [`backend/`](backend/README.md). O frontend usa os endpoints públicos de leitura da API e continua executável sem ela graças ao catálogo local de demonstração.
+A API REST com Express, MySQL, Sequelize, migrations, autenticação JWT e documentação Swagger fica no repositório [larissakcarvalho/digital-store-api](https://github.com/larissakcarvalho/digital-store-api), publicada em [backend-store-projeto.vercel.app](https://backend-store-projeto.vercel.app) ([documentação](https://backend-store-projeto.vercel.app/api-docs)). O frontend usa os endpoints públicos de leitura da API e continua executável sem ela graças ao catálogo local de demonstração.
 
 ## Verificações
 
@@ -96,11 +95,6 @@ Para visualizar localmente a compilação gerada:
 ```bash
 npm run preview
 ```
-
-## Entrega
-
-- **Integrante:** Larissa Kelly de Carvalho.
-- **Prazo informado:** 20/11/2026.
 
 ## Autora
 
