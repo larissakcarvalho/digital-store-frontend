@@ -1,3 +1,11 @@
+/**
+ * Ícones desenhados em SVG inline, selecionados pelo nome.
+ *
+ * Inline (em vez de fonte de ícones ou imagens) para herdarem a cor do texto
+ * via currentColor e não gerarem requisições extras. Todos são decorativos
+ * (aria-hidden): quem dá nome acessível é o botão/link que os contém. Nome
+ * desconhecido cai num ícone genérico de "mais" em vez de quebrar a tela.
+ */
 export default function Icon({ name, size = 22 }) {
   const common = {
     width: size,

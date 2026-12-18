@@ -1,3 +1,13 @@
+// Categorias do fallback, na ordem exibida nos filtros ("Todos" primeiro).
+/**
+ * Catálogo local de demonstração e utilitários de exibição.
+ *
+ * Estes dados cumprem dois papéis: são o conteúdo inicial enquanto a API
+ * carrega e o fallback quando ela está indisponível, para a loja nunca abrir
+ * vazia. O formato daqui (price/oldPrice/discount, colors, sizes, badge...)
+ * é o contrato que os componentes esperam; src/services/productApi.js
+ * traduz os produtos da API para este mesmo formato.
+ */
 export const categories = [
   'Todos',
   'Tênis',
@@ -7,6 +17,8 @@ export const categories = [
   'Acessórios',
 ]
 
+// Produtos de demonstração espelhando o seed da API, com avaliações fictícias
+// apenas para a vitrine local (a API não fornece rating/reviews).
 export const products = [
   {
     id: 'tenis-urban-classic',
@@ -154,12 +166,19 @@ export const products = [
   },
 ]
 
+/**
+ * Formata um valor em reais no padrão pt-BR (R$ 1.234,56).
+ * Centralizado para preço, parcela e subtotal usarem sempre o mesmo formato.
+ */
 export const formatPrice = (price) =>
   new Intl.NumberFormat('pt-BR', {
     style: 'currency',
     currency: 'BRL',
   }).format(price)
 
+// Nome legível de cada cor usada nos produtos locais, para a sacola e os
+// seletores anunciarem "Preto" em vez do código hexadecimal. Cores vindas
+// da API que não estejam aqui são exibidas como vieram (ver colorName).
 const colorNames = {
   '#e9e7e3': 'Off-white', '#252525': 'Preto', '#8b684d': 'Marrom',
   '#d5dfe7': 'Azul claro', '#e5c5bf': 'Rosa claro', '#333333': 'Grafite',
@@ -169,6 +188,10 @@ const colorNames = {
   '#8b735e': 'Caramelo', '#ded9d2': 'Off-white', '#465c4d': 'Verde musgo',
 }
 
+/**
+ * Nome da cor para exibição/acessibilidade a partir do seu código.
+ * Sem cor, retorna vazio; cor desconhecida retorna o próprio valor.
+ */
 export const colorName = (color) => {
   if (!color) return ''
   return colorNames[color.toLowerCase()] || color

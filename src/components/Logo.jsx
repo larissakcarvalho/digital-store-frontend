@@ -1,3 +1,7 @@
+/**
+ * Logotipo da loja (versões de cabeçalho e rodapé do projeto-base).
+ * Funciona como link para a home, navegando pela SPA sem recarregar.
+ */
 import logoFooter from '../../assets/logo-footer.svg'
 import logoHeader from '../../assets/logo-header.svg'
 

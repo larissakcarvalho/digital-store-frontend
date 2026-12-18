@@ -1,3 +1,12 @@
+/**
+ * Galeria de imagens reutilizável (hero da home e fotos do produto).
+ *
+ * Componente controlado: quem usa guarda o índice ativo e recebe onChange;
+ * a galeria cuida da apresentação (setas, miniaturas, indicadores) e da
+ * direção da animação de troca. showThumbs é aceito como alias de
+ * showThumbnails por compatibilidade com o projeto-base. Os children são
+ * sobrepostos à imagem (selos, legenda do hero etc.).
+ */
 import { useState } from 'react'
 import arrowLeft from '../../assets/arrow-left.svg'
 import arrowRight from '../../assets/arrow-right.svg'
@@ -18,11 +27,15 @@ export default function Gallery({
   radius = '4px',
   children,
 }) {
+  // Direção da última troca, só para animar a entrada do slide no sentido
+  // certo (avançar entra de um lado, voltar do outro).
   const [slideDirection, setSlideDirection] = useState('next')
   const hasMultipleImages = images.length > 1
   const activeImage = images[activeIndex]
   const thumbnailsVisible = showThumbs ?? showThumbnails
+  // Aceita largura/altura como número (px) ou texto CSS pronto ("100%").
   const toCssLength = (value) => typeof value === 'number' ? `${value}px` : value
+  // Registra a direção antes de avisar o pai, para a animação já nascer certa.
   const selectImage = (index) => {
     setSlideDirection(index >= activeIndex ? 'next' : 'previous')
     onChange(index)
@@ -63,6 +76,8 @@ export default function Gallery({
           </div>
         )}
       </div>
+      {/* Miniaturas só fazem sentido com mais de uma imagem; cada uma é um
+          botão com aria-pressed para indicar a foto atual. */}
       {thumbnailsVisible && hasMultipleImages && (
         <div className="gallery-thumbnails" aria-label="Miniaturas do produto">
           {images.map((image, index) => (
@@ -79,6 +94,8 @@ export default function Gallery({
           ))}
         </div>
       )}
+      {/* Indicadores (pontinhos) usados no hero, onde miniatura ocuparia
+          espaço demais; aria-current marca o slide ativo. */}
       {showIndicators && (
         <div className="hero-dots" aria-label="Selecionar destaque da coleção">
           {images.map((image, index) => (

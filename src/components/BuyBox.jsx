@@ -1,3 +1,13 @@
+/**
+ * Caixa de compra da página do produto.
+ *
+ * Mostra preço (com desconto e parcelamento demonstrativo), avaliação quando
+ * existe, seletores de tamanho/cor e o botão de adicionar à sacola. É
+ * controlada pela ProductPage: recebe as escolhas atuais e os callbacks, sem
+ * guardar estado próprio, para a validação ("escolha um tamanho") ficar num
+ * lugar só. Produtos da API não têm avaliação, então a linha de estrelas só
+ * aparece quando rating é um número.
+ */
 import { formatPrice } from '../data/products'
 import Icon from './Icon.jsx'
 import ProductOptions from './ProductOptions.jsx'

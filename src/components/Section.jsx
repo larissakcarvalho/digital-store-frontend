@@ -1,3 +1,10 @@
+/**
+ * Seção de conteúdo com título padronizado (eyebrow, título e link opcional).
+ *
+ * Padroniza o cabeçalho das seções da home e do catálogo para o ritmo visual
+ * ser o mesmo em toda a loja; o conteúdo em si vem como children. O link do
+ * canto ("Ver todos") navega pela SPA quando navigate é fornecido.
+ */
 import Icon from './Icon.jsx'
 
 export default function Section({

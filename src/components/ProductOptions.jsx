@@ -1,3 +1,12 @@
+/**
+ * Seletor de opções do produto (tamanhos em quadrados, cores em círculos).
+ *
+ * Um único componente cobre os dois casos mudando shape/type, como prevê o
+ * projeto-base. Cada opção é um botão com aria-pressed (estado selecionado
+ * para leitores de tela) e, nas cores, aria-label com o nome da cor, já que
+ * o botão em si é só uma amostra colorida. O erro de validação é ligado aos
+ * botões via aria-describedby e anunciado com role="alert".
+ */
 import { colorName } from '../data/products'
 
 export default function ProductOptions({

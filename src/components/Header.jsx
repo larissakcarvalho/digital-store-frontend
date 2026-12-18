@@ -1,3 +1,12 @@
+/**
+ * Cabeçalho da loja: busca, conta (demonstrativa), sacola e navegação.
+ *
+ * É um componente controlado: busca, sacola e rota vivem no App e chegam por
+ * props; aqui ficam só os estados visuais do próprio cabeçalho (menu mobile
+ * e busca mobile abertos). Cadastro, login e pedidos não existem de verdade
+ * nesta loja demonstrativa, então esses links mostram um aviso em vez de
+ * navegar para páginas inexistentes.
+ */
 import { useState } from 'react'
 import { colorName, formatPrice } from '../data/products'
 import Icon from './Icon.jsx'
@@ -23,6 +32,8 @@ export default function Header({
 }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
+  // Navegar sempre fecha menu e busca mobile: sem isso, a gaveta continuaria
+  // aberta por cima da página nova no celular.
   const handleNavigate = (event, destination) => {
     navigate(event, destination)
     setMenuOpen(false)
@@ -96,6 +107,10 @@ export default function Header({
                 <img src={miniCart} alt="" aria-hidden="true" />
                 {cartCount > 0 && <span className="cart-count">{cartCount}</span>}
               </button>
+              {/* Popover da sacola: lista os itens agrupados pelo App, permite
+                  ajustar quantidade/remover e mostra o subtotal. "Continuar
+                  compra" só avisa que o pagamento é demonstrativo; a sacola
+                  permanece salva no navegador. */}
               {cartOpen && (
                 <div className="cart-popover">
                   <div className="cart-popover-head">
@@ -144,6 +159,10 @@ export default function Header({
           </div>
         </div>
         {menuOpen && <button type="button" className="menu-backdrop" aria-label="Fechar menu" onClick={() => setMenuOpen(false)} />}
+        {/* Navegação principal; no mobile vira gaveta lateral (nav-open).
+            O item ativo é calculado da rota para a pessoa saber onde está,
+            incluindo o caso especial de "Categorias" (catálogo com
+            categoria=Todos), que não deve acender junto com "Produtos". */}
         <nav className={`main-nav ${menuOpen ? 'nav-open' : ''}`} aria-label="Navegação principal">
           <div className="mobile-nav-heading">
             <strong>Olá! Boas compras.</strong>

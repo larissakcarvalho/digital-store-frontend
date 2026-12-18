@@ -1,9 +1,20 @@
+/**
+ * Página inicial da loja.
+ *
+ * Vitrine de entrada: hero com galeria de destaques, benefícios, coleções,
+ * atalhos por categoria, produtos em alta, banner promocional e newsletter.
+ * Tudo aqui é apresentação: produtos e navegação vêm do App por props, e os
+ * links de categoria são montados por collectionLink para apontarem ao
+ * catálogo já filtrado.
+ */
 import { useState } from 'react'
 import Icon from '../components/Icon.jsx'
 import Gallery from '../components/Gallery.jsx'
 import ProductListing from '../components/ProductListing.jsx'
 import Section from '../components/Section.jsx'
 
+// Slides do hero (imagens públicas da coleção) com texto alternativo
+// descritivo, porque a galeria anuncia cada imagem para leitores de tela.
 const heroSlides = [
   { image: '/home-slide-1.jpeg', label: 'Sapato casual azul da coleção' },
   { image: '/home-slide-2.jpeg', label: 'Chuteiras azuis em destaque' },
@@ -15,6 +26,13 @@ const heroSlides = [
   { image: '/home-slide-8.jpeg', label: 'Tênis de corrida vermelho' },
 ]
 
+/**
+ * Monta a home a partir do catálogo atual.
+ *
+ * "Produtos em alta" mistura até 4 produtos locais com até 4 da API: assim a
+ * seção continua cheia e variada tanto no fallback quanto com a API no ar,
+ * sem duplicar a lógica de exibição (ProductListing cuida dos cards).
+ */
 export default function HomePage({ products, navigate, collectionLink, addToCart }) {
   const localProducts = products.filter((product) => product.source !== 'api')
   const featured = [
@@ -136,10 +154,13 @@ export default function HomePage({ products, navigate, collectionLink, addToCart
   )
 }
 
+// Item da faixa de benefícios (ícone + título + texto curto).
 function Benefit({ icon, title, text }) {
   return <div className="benefit"><span className="benefit-icon"><Icon name={icon} size={22} /></span><div><strong>{title}</strong><span>{text}</span></div></div>
 }
 
+// Cartão de coleção em destaque: a imagem é decorativa (alt vazio) porque o
+// título ao lado já nomeia o link para leitores de tela.
 function CategoryTile({ title, note, image, href, navigate }) {
   return (
     <a className="category-tile" href={href} onClick={(event) => navigate(event, href)}>
@@ -150,6 +171,13 @@ function CategoryTile({ title, note, image, href, navigate }) {
   )
 }
 
+/**
+ * Formulário de newsletter apenas demonstrativo.
+ *
+ * Não há cadastro real (a loja é de portfólio): valida o e-mail com a
+ * validação nativa do navegador e mostra a confirmação na própria página,
+ * sem enviar nada para servidor algum.
+ */
 function NewsletterForm() {
   const [email, setEmail] = useState('')
   const [submitted, setSubmitted] = useState(false)

@@ -1,5 +1,16 @@
+/*
+ * Estilos globais e tokens de design da loja.
+ *
+ * As variáveis em :root são a paleta compartilhada (extraída do projeto-base
+ * da Digital College e usada em todo o App.css via var(--...)): centralizar
+ * aqui evita cores soltas divergentes entre componentes. As regras de foco
+ * visível e de seleção de texto ficam neste arquivo porque são decisões de
+ * acessibilidade/experiência válidas para qualquer página, não de um
+ * componente específico.
+ */
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
 
+/* Tokens: fontes, cor de texto/fundo e paleta da marca. */
 :root {
   font-family: 'DM Sans', Arial, sans-serif;
   color: #292725;
@@ -51,6 +62,7 @@ select {
   font: inherit;
 }
 
+/* Foco sempre visível para navegação por teclado (acessibilidade). */
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,

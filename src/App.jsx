@@ -1,3 +1,18 @@
+/**
+ * Componente raiz da loja e coordenador de estado compartilhado.
+ *
+ * Este fork parte do projeto-base da Digital College; a implementação aqui
+ * é da autora do fork. Não há biblioteca de rotas: a navegação usa a History
+ * API (pushState/popstate) e este componente decide qual página renderizar a
+ * partir do caminho atual, aceitando rotas em português e inglês
+ * (/produtos e /products, /produto/:id e /product/:id) porque os links
+ * compartilhados podem vir em qualquer um dos dois formatos.
+ *
+ * Também concentra o que várias páginas precisam ao mesmo tempo: catálogo
+ * (da API, com fallback local), termo de busca, sacola de compras e avisos
+ * temporários (toast). Páginas e componentes recebem tudo por props, sem
+ * estado global externo, o que mantém o fluxo de dados fácil de seguir.
+ */
 import { useEffect, useMemo, useState } from 'react'
 import { categories as localCategories, products as localProducts } from './data/products'
 import { fetchCatalogProducts } from './services/productApi'
@@ -10,6 +25,15 @@ import ProductPage from './pages/ProductPage.jsx'
 import Layout from './pages/Layout.jsx'
 import './App.css'
 
+/**
+ * Estado principal da aplicação.
+ *
+ * O catálogo começa com os dados locais de demonstração para a loja nunca
+ * abrir vazia enquanto a API responde; quando a API retorna, os produtos e
+ * categorias dela substituem os locais. A sacola é restaurada do
+ * localStorage já na inicialização (com validação mínima de formato, pois o
+ * conteúdo salvo pode estar corrompido ou ser de uma versão antiga).
+ */
 function App() {
   const [route, setRoute] = useState(() => window.location.pathname + window.location.search)
   const [products, setProducts] = useState(localProducts)
@@ -34,6 +58,12 @@ function App() {
   const [notice, setNotice] = useState('')
 
   useEffect(() => {
+  // Busca o catálogo na API com limite de tempo: se a API demorar mais de
+  // 12s ou falhar, a loja volta ao catálogo local de demonstração em vez de
+  // ficar carregando para sempre. O AbortController cancela a requisição ao
+  // desmontar ou ao tentar de novo (catalogAttempt), evitando que uma
+  // resposta antiga sobrescreva uma mais nova. Abortos que não foram por
+  // timeout são ignorados porque significam apenas "efeito substituído".
     const controller = new AbortController()
     let timedOut = false
     const timeout = window.setTimeout(() => {
@@ -65,6 +95,9 @@ function App() {
   }, [catalogAttempt])
 
   useEffect(() => {
+  // Mantém a rota sincronizada com os botões voltar/avançar do navegador:
+  // sem ouvir popstate, a URL mudaria mas a página exibida continuaria a
+  // anterior. A busca também é relida da URL para refletir o link aberto.
     const syncRoute = () => {
       const currentRoute = window.location.pathname + window.location.search
       const params = new URLSearchParams(window.location.search)
@@ -77,6 +110,10 @@ function App() {
 
   useEffect(() => {
     try {
+  // Persiste a sacola a cada mudança para ela sobreviver a recarregar a
+  // página. A chave tem versão (v1) para uma futura mudança de formato não
+  // quebrar sacolas salvas. Se o armazenamento estiver indisponível (modo
+  // privado, cota cheia), a sacola segue funcionando só na sessão.
       window.localStorage.setItem('digital-store.cart.v1', JSON.stringify(cartItems))
     } catch {
       // Sem armazenamento disponível, a sacola continua funcionando na sessão.
@@ -89,6 +126,14 @@ function App() {
     return () => window.clearTimeout(timer)
   }, [notice])
 
+  /**
+   * Navegação interna sem recarregar a página.
+   *
+   * Cliques com Ctrl/Cmd/Shift/Alt são deixados para o navegador (abrir em
+   * nova aba/janela), como a pessoa espera de um link. Nos demais casos,
+   * pushState troca a URL, a rota e a busca são atualizadas a partir do
+   * destino, a sacola é fechada e a página volta ao topo.
+   */
   const navigate = (event, destination) => {
     if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return
     event?.preventDefault()
@@ -100,6 +145,9 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  // Deriva da rota atual tudo o que a renderização precisa: caminho, busca,
+  // categoria selecionada e produto aberto. Centralizar aqui evita cada
+  // página reinterpretar a URL do seu jeito.
   const location = useMemo(() => new URL(route, window.location.origin), [route])
   const routePath = location.pathname
   const searchTerm = location.searchParams.get('filter') || location.searchParams.get('q') || ''
@@ -108,10 +156,14 @@ function App() {
   const selectedProduct = products.find((product) => product.id === productId)
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0)
   const isCatalog = routePath === '/produtos' || routePath === '/products'
+  // Página não encontrada é o que sobra: nem catálogo, nem produto, nem home
+  // (rotas institucionais são tratadas na escolha da página, mais abaixo).
   const isNotFound = !isCatalog && !selectedProduct && routePath !== '/'
 
   useEffect(() => {
     const base = 'Digital Store'
+  // Título da aba acompanha a página: ajuda quem usa várias abas e leitores
+  // de tela a saber onde está, já que a SPA não troca de documento.
     document.title = isNotFound
       ? `Página não encontrada | ${base}`
       : selectedProduct
@@ -121,6 +173,9 @@ function App() {
           : `${base} | Seu próximo passo começa aqui`
   }, [isCatalog, isNotFound, selectedProduct])
 
+  // A busca vira parâmetro na URL do catálogo (filter) em vez de estado
+  // escondido: assim o resultado pode ser compartilhado, recarregado e
+  // navegado com voltar/avançar.
   const submitSearch = (event) => {
     event.preventDefault()
     const params = new URLSearchParams()
@@ -128,6 +183,14 @@ function App() {
     navigate(null, `/products${params.size ? `?${params.toString()}` : ''}`)
   }
 
+  /**
+   * Adiciona um item à sacola, agrupando por produto + tamanho + cor.
+   *
+   * A chave composta faz o mesmo produto em tamanhos/cores diferentes ocupar
+   * linhas separadas, enquanto repetir exatamente a mesma combinação só
+   * aumenta a quantidade. Ao adicionar, a sacola abre e um aviso confirma a
+   * ação, porque o clique acontece longe do ícone da sacola.
+   */
   const addToCart = (product, size, color, quantity = 1) => {
     setCartItems((items) => {
       const key = `${product.id}-${size || 'unico'}-${color || ''}`
@@ -143,6 +206,8 @@ function App() {
     setCartOpen(true)
   }
 
+  // Quantidade que chega a zero remove a linha: é o comportamento esperado
+  // do botão "−" na sacola, sem precisar de uma confirmação extra.
   const updateQuantity = (key, change) => {
     setCartItems((items) =>
       items
@@ -157,6 +222,8 @@ function App() {
     setCartItems((items) => items.filter((item) => item.key !== key))
   }
 
+  // Monta o link do catálogo já filtrado por categoria; "Todos" não leva
+  // parâmetro para a URL ficar limpa e ser a forma canônica do catálogo.
   const collectionLink = (category = 'Todos') =>
     `/produtos${category === 'Todos' ? '' : `?categoria=${encodeURIComponent(category)}`}`
 
@@ -180,6 +247,10 @@ function App() {
     />
   )
 
+  // Escolha da página pela rota. A ordem importa: catálogo e produto têm
+  // prioridade, depois as páginas institucionais conhecidas, a home e, por
+  // fim, a página de "não encontrado". ProductPage recebe key pelo id para
+  // remontar (zerando tamanho/quantidade escolhidos) ao trocar de produto.
   const page = isCatalog ? (
     <CatalogPage
       products={products}
@@ -219,6 +290,10 @@ function App() {
       overlayOpen={cartOpen}
       onDismissOverlay={() => setCartOpen(false)}
     >
+      {/* Faixa de status do catálogo: deixa explícito se os produtos vêm da
+          API ou do catálogo local de demonstração (fallback), com opção de
+          tentar de novo. aria-live anuncia a mudança para leitores de tela.
+          Ela some na página não encontrada para não poluir o erro. */}
       {!isNotFound && (
       <div className={`catalog-status catalog-status-${catalogState.status}`} role="status" aria-live="polite">
         {catalogState.status === 'loading' && <span>Conectando ao catálogo de produtos...</span>}
