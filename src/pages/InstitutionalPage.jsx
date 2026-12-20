@@ -58,6 +58,13 @@ const pages = {
 // nunca dessincronizarem da lista de textos existentes.
 export const institutionalPaths = Object.keys(pages)
 
+// Título de cada página institucional, derivado do mesmo mapa: o App usa
+// isto para o título da aba, então uma página nova já nasce com o título
+// certo sem precisar atualizar outra lista em outro arquivo.
+export const institutionalTitles = Object.fromEntries(
+  Object.entries(pages).map(([path, page]) => [path, page.title]),
+)
+
 /**
  * Renderiza o texto institucional do caminho atual.
  * Caminho desconhecido retorna null e o App cai na página não encontrada;
