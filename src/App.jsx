@@ -20,7 +20,7 @@ import CatalogPage from './pages/CatalogPage.jsx'
 import Footer from './components/Footer.jsx'
 import Header from './components/Header.jsx'
 import HomePage from './pages/HomePage.jsx'
-import InstitutionalPage, { institutionalPaths } from './pages/InstitutionalPage.jsx'
+import InstitutionalPage, { institutionalPaths, institutionalTitles } from './pages/InstitutionalPage.jsx'
 import ProductPage from './pages/ProductPage.jsx'
 import Layout from './pages/Layout.jsx'
 import './App.css'
@@ -156,9 +156,12 @@ function App() {
   const selectedProduct = products.find((product) => product.id === productId)
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0)
   const isCatalog = routePath === '/produtos' || routePath === '/products'
-  // Página não encontrada é o que sobra: nem catálogo, nem produto, nem home
-  // (rotas institucionais são tratadas na escolha da página, mais abaixo).
-  const isNotFound = !isCatalog && !selectedProduct && routePath !== '/'
+  const institutionalTitle = institutionalTitles[routePath]
+  // Página não encontrada é o que sobra: nem catálogo, nem produto, nem
+  // página institucional, nem home. As institucionais precisam entrar nesta
+  // conta: sem isso, elas renderizavam certo, mas caíam no título de
+  // "Página não encontrada" (e no tratamento de erro) por exclusão.
+  const isNotFound = !isCatalog && !selectedProduct && !institutionalTitle && routePath !== '/'
 
   useEffect(() => {
     const base = 'Digital Store'
@@ -170,8 +173,10 @@ function App() {
         ? `${selectedProduct.name} | ${base}`
         : isCatalog
           ? `Produtos | ${base}`
-          : `${base} | Seu próximo passo começa aqui`
-  }, [isCatalog, isNotFound, selectedProduct])
+          : institutionalTitle
+            ? `${institutionalTitle} | ${base}`
+            : `${base} | Seu próximo passo começa aqui`
+  }, [institutionalTitle, isCatalog, isNotFound, selectedProduct])
 
   // A busca vira parâmetro na URL do catálogo (filter) em vez de estado
   // escondido: assim o resultado pode ser compartilhado, recarregado e
@@ -293,8 +298,10 @@ function App() {
       {/* Faixa de status do catálogo: deixa explícito se os produtos vêm da
           API ou do catálogo local de demonstração (fallback), com opção de
           tentar de novo. aria-live anuncia a mudança para leitores de tela.
-          Ela some na página não encontrada para não poluir o erro. */}
-      {!isNotFound && (
+          Ela some na página não encontrada para não poluir o erro e nas
+          institucionais, onde o status do catálogo não acrescenta nada ao
+          texto fixo. */}
+      {!isNotFound && !institutionalTitle && (
       <div className={`catalog-status catalog-status-${catalogState.status}`} role="status" aria-live="polite">
         {catalogState.status === 'loading' && <span>Conectando ao catálogo de produtos...</span>}
         {catalogState.status === 'api' && (

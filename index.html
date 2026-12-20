@@ -15,15 +15,34 @@
     <meta name="theme-color" content="#ffffff" />
     <meta name="description" content="Digital Store: encontre tênis, roupas e acessórios com estilo, conforto e condições especiais." />
     <meta name="author" content="Larissa Carvalho" />
+    <!-- URL canônica: aponta buscadores para o endereço oficial da loja,
+         mesmo quando o link chega com parâmetros ou por um alias. -->
+    <link rel="canonical" href="https://frontend-projeto-scne.vercel.app/" />
+    <!-- Fontes via <link> (e não @import no CSS): o navegador descobre e
+         baixa as fontes em paralelo com o restante da página, em vez de
+         esperar o CSS carregar para só então pedir a folha do Google Fonts.
+         Os preconnect adiantam a conexão com os dois domínios envolvidos. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="Digital Store" />
     <meta property="og:title" content="Digital Store | Seu próximo passo começa aqui" />
     <meta property="og:description" content="Loja virtual demonstrativa em React e Vite, desenvolvida por Larissa Carvalho a partir do projeto-base da Digital College." />
     <meta property="og:url" content="https://frontend-projeto-scne.vercel.app/" />
-    <meta name="twitter:card" content="summary" />
+    <!-- Imagem da prévia ao compartilhar: reaproveita o primeiro slide da
+         home (já em public/), com URL absoluta porque os robôs de redes
+         sociais não resolvem caminho relativo. -->
+    <meta property="og:image" content="https://frontend-projeto-scne.vercel.app/home-slide-1.jpeg" />
+    <meta property="og:image:width" content="1440" />
+    <meta property="og:image:height" content="681" />
+    <meta property="og:image:alt" content="Sapato casual azul da coleção Digital Store" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Digital Store | Seu próximo passo começa aqui" />
     <meta name="twitter:description" content="Loja virtual demonstrativa em React e Vite, desenvolvida por Larissa Carvalho a partir do projeto-base da Digital College." />
+    <meta name="twitter:image" content="https://frontend-projeto-scne.vercel.app/home-slide-1.jpeg" />
+    <meta name="twitter:image:alt" content="Sapato casual azul da coleção Digital Store" />
     <title>Digital Store | Seu próximo passo começa aqui</title>
   </head>
   <body>

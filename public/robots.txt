@@ -1,0 +1,9 @@
+# Regras para robôs de busca: a loja é pública e demonstrativa, então
+# tudo pode ser indexado. A linha Sitemap indica onde está a lista de
+# rotas principais (ver public/sitemap.xml).
+# Arquivo estático em public/: a Vercel serve o arquivo antes de aplicar
+# o rewrite de SPA do vercel.json, então ele não cai no fallback.
+User-agent: *
+Allow: /
+
+Sitemap: https://frontend-projeto-scne.vercel.app/sitemap.xml

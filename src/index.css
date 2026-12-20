@@ -8,7 +8,9 @@
  * acessibilidade/experiência válidas para qualquer página, não de um
  * componente específico.
  */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+/* As fontes (DM Sans e Manrope) são carregadas por <link> no index.html,
+   não por @import aqui: o @import só é descoberto depois que este CSS
+   baixa, atrasando o texto; o <link> permite baixar em paralelo. */
 
 /* Tokens: fontes, cor de texto/fundo e paleta da marca. */
 :root {

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Mapa do site para buscadores: lista as rotas públicas principais da loja.
+  Ficam de fora, de propósito:
+  - os aliases em inglês (/products, /product/:id), para não duplicar o
+    mesmo conteúdo em duas URLs (a forma canônica é a em português);
+  - as páginas de produto, porque os ids reais vêm da API e podem mudar —
+    um sitemap estático com ids do catálogo de demonstração apontaria para
+    produtos inexistentes quando a API está no ar;
+  - /login, /cadastro e /pedidos, que são apenas avisos de demonstração,
+    sem página própria.
+  Arquivo estático em public/: a Vercel serve o arquivo antes de aplicar o
+  rewrite de SPA do vercel.json, então ele não é capturado pelo fallback.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://frontend-projeto-scne.vercel.app/</loc>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://frontend-projeto-scne.vercel.app/produtos</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://frontend-projeto-scne.vercel.app/sobre</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://frontend-projeto-scne.vercel.app/contato</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://frontend-projeto-scne.vercel.app/entrega</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://frontend-projeto-scne.vercel.app/trocas</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://frontend-projeto-scne.vercel.app/privacidade</loc>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://frontend-projeto-scne.vercel.app/termos</loc>
+    <priority>0.3</priority>
+  </url>
+</urlset>
