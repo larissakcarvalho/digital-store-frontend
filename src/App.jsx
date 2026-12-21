@@ -23,6 +23,9 @@ import HomePage from './pages/HomePage.jsx'
 import InstitutionalPage, { institutionalPaths, institutionalTitles } from './pages/InstitutionalPage.jsx'
 import ProductPage from './pages/ProductPage.jsx'
 import Layout from './pages/Layout.jsx'
+import AuthPage from './pages/AuthPage.jsx'
+import AdminPage from './pages/AdminPage.jsx'
+import { clearSession, loadSession, saveSession } from './services/authApi'
 import './App.css'
 
 /**
@@ -55,6 +58,9 @@ function App() {
     }
   })
   const [cartOpen, setCartOpen] = useState(false)
+  // Sessão restaurada da aba (sessionStorage): recarregar não desloga,
+  // fechar a aba encerra. Token vencido já é descartado na leitura.
+  const [session, setSession] = useState(() => loadSession())
   const [notice, setNotice] = useState('')
 
   useEffect(() => {
@@ -156,12 +162,16 @@ function App() {
   const selectedProduct = products.find((product) => product.id === productId)
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0)
   const isCatalog = routePath === '/produtos' || routePath === '/products'
+  const isLogin = routePath === '/login'
+  const isRegister = routePath === '/cadastro' || routePath === '/register'
+  const isAdmin = routePath === '/admin'
+  const returnTo = location.searchParams.get('voltar') || ''
   const institutionalTitle = institutionalTitles[routePath]
   // Página não encontrada é o que sobra: nem catálogo, nem produto, nem
   // página institucional, nem home. As institucionais precisam entrar nesta
   // conta: sem isso, elas renderizavam certo, mas caíam no título de
   // "Página não encontrada" (e no tratamento de erro) por exclusão.
-  const isNotFound = !isCatalog && !selectedProduct && !institutionalTitle && routePath !== '/'
+  const isNotFound = !isCatalog && !selectedProduct && !institutionalTitle && !isLogin && !isRegister && !isAdmin && routePath !== '/'
 
   useEffect(() => {
     const base = 'Digital Store'
@@ -171,12 +181,18 @@ function App() {
       ? `Página não encontrada | ${base}`
       : selectedProduct
         ? `${selectedProduct.name} | ${base}`
-        : isCatalog
-          ? `Produtos | ${base}`
+        : isAdmin
+          ? `Área administrativa | ${base}`
+          : isLogin
+            ? `Entrar | ${base}`
+            : isRegister
+              ? `Criar conta | ${base}`
+              : isCatalog
+                ? `Produtos | ${base}`
           : institutionalTitle
             ? `${institutionalTitle} | ${base}`
             : `${base} | Seu próximo passo começa aqui`
-  }, [institutionalTitle, isCatalog, isNotFound, selectedProduct])
+  }, [institutionalTitle, isAdmin, isCatalog, isLogin, isNotFound, isRegister, selectedProduct])
 
   // A busca vira parâmetro na URL do catálogo (filter) em vez de estado
   // escondido: assim o resultado pode ser compartilhado, recarregado e
@@ -232,6 +248,19 @@ function App() {
   const collectionLink = (category = 'Todos') =>
     `/produtos${category === 'Todos' ? '' : `?categoria=${encodeURIComponent(category)}`}`
 
+  const handleAuthenticated = (newSession) => {
+    saveSession(newSession)
+    setSession(newSession)
+    setNotice(`Olá, ${newSession.user.firstname}! Você entrou na sua conta.`)
+  }
+
+  const handleLogout = () => {
+    clearSession()
+    setSession(null)
+    setNotice('Você saiu da sua conta.')
+    navigate(null, '/')
+  }
+
   const header = (
     <Header
       navigate={navigate}
@@ -249,6 +278,8 @@ function App() {
       setCartOpen={setCartOpen}
       updateQuantity={updateQuantity}
       removeFromCart={removeFromCart}
+      session={session}
+      onLogout={handleLogout}
     />
   )
 
@@ -256,7 +287,33 @@ function App() {
   // prioridade, depois as páginas institucionais conhecidas, a home e, por
   // fim, a página de "não encontrado". ProductPage recebe key pelo id para
   // remontar (zerando tamanho/quantidade escolhidos) ao trocar de produto.
-  const page = isCatalog ? (
+  const page = isLogin || isRegister ? (
+    <AuthPage
+      mode={isRegister ? 'register' : 'login'}
+      navigate={navigate}
+      onAuthenticated={handleAuthenticated}
+      returnTo={returnTo.startsWith('/') ? returnTo : ''}
+    />
+  ) : isAdmin ? (
+    session ? (
+      <AdminPage
+        session={session}
+        navigate={navigate}
+        onCatalogChanged={() => setCatalogAttempt((attempt) => attempt + 1)}
+        onSessionExpired={() => {
+          clearSession()
+          setSession(null)
+        }}
+      />
+    ) : (
+      <section className="not-found">
+        <span className="eyebrow">ÁREA RESTRITA</span>
+        <h1>Entre para administrar a loja.</h1>
+        <p>A edição do catálogo exige login com o e-mail administrador.</p>
+        <a className="button button-primary" href="/login?voltar=/admin" onClick={(event) => navigate(event, '/login?voltar=/admin')}>Entrar</a>
+      </section>
+    )
+  ) : isCatalog ? (
     <CatalogPage
       products={products}
       categories={categories}
@@ -301,7 +358,7 @@ function App() {
           Ela some na página não encontrada para não poluir o erro e nas
           institucionais, onde o status do catálogo não acrescenta nada ao
           texto fixo. */}
-      {!isNotFound && !institutionalTitle && (
+      {!isNotFound && !institutionalTitle && !isLogin && !isRegister && !isAdmin && (
       <div className={`catalog-status catalog-status-${catalogState.status}`} role="status" aria-live="polite">
         {catalogState.status === 'loading' && <span>Conectando ao catálogo de produtos...</span>}
         {catalogState.status === 'api' && (
