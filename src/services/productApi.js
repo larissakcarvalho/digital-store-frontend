@@ -10,7 +10,7 @@
  * dados locais de demonstração em src/data/products.js). Assim, páginas e
  * componentes não precisam saber se o produto veio da API ou do fallback.
  */
-const API_BASE_URL = (import.meta.env.VITE_API_URL || (
+export const API_BASE_URL = (import.meta.env.VITE_API_URL || (
   import.meta.env.DEV ? '/api' : 'https://backend-store-projeto.vercel.app'
 ))
   .replace(/\/+$/, '')

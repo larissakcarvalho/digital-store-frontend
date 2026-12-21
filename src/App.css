@@ -2967,3 +2967,410 @@
 .institutional-page .button {
   margin-top: 12px;
 }
+
+/*
+ * Conta e área administrativa
+ * Login/cadastro em cartão centrado e admin em duas colunas (formulário e
+ * lista), empilhando no celular. Mesma identidade rosa da loja, com
+ * superfícies claras e sombra suave para separar do fundo.
+ */
+.account-greeting {
+  color: #464646;
+  font-size: 15px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.account-logout {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.auth-page {
+  display: grid;
+  place-items: start center;
+  padding: 48px 20px 72px;
+  background: linear-gradient(180deg, #fdf2f7 0, #fff 320px);
+}
+
+.auth-card {
+  width: min(460px, 100%);
+  padding: 36px;
+  border: 1px solid #f3d7e4;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(153, 25, 86, .14);
+}
+
+.auth-card h1 {
+  margin: 8px 0 10px;
+  font-size: 30px;
+  line-height: 1.15;
+}
+
+.auth-intro {
+  margin: 0 0 24px;
+  color: #666;
+  line-height: 1.6;
+}
+
+.auth-form,
+.admin-form {
+  display: grid;
+  gap: 16px;
+}
+
+.auth-form label,
+.admin-form label {
+  display: grid;
+  gap: 7px;
+  color: #333;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.auth-form input,
+.admin-form input,
+.admin-form textarea,
+.admin-category-form input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid #d8d8d8;
+  border-radius: 8px;
+  background: #fff;
+  color: #222;
+  font: inherit;
+  font-weight: 400;
+}
+
+.admin-form textarea {
+  min-height: 84px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+.auth-form input:focus,
+.admin-form input:focus,
+.admin-form textarea:focus,
+.admin-category-form input:focus {
+  border-color: var(--accent);
+  outline: 2px solid rgba(201, 32, 113, .25);
+  outline-offset: 1px;
+}
+
+.auth-form small,
+.admin-form small {
+  color: #777;
+  font-weight: 400;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.auth-submit:disabled,
+.admin-form-actions .button:disabled {
+  opacity: .65;
+  cursor: wait;
+  transform: none;
+}
+
+.auth-switch {
+  margin: 22px 0 0;
+  color: #666;
+  text-align: center;
+}
+
+.auth-switch a {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.form-error,
+.form-success {
+  margin: 0;
+  padding: 13px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.form-error {
+  border: 1px solid #f5b8c6;
+  background: #fff0f4;
+  color: #8f123f;
+}
+
+.form-success {
+  border: 1px solid #b9e4c7;
+  background: #eefaf2;
+  color: #17653a;
+}
+
+.admin-page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 40px 32px 72px;
+}
+
+.admin-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.admin-head h1 {
+  margin: 8px 0 10px;
+  font-size: 36px;
+}
+
+.admin-head p {
+  max-width: 680px;
+  margin: 0;
+  color: #666;
+  line-height: 1.65;
+}
+
+.admin-page > .form-error,
+.admin-page > .form-success {
+  margin-bottom: 20px;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: minmax(340px, 460px) 1fr;
+  align-items: start;
+  gap: 24px;
+}
+
+.admin-card {
+  padding: 26px;
+  border: 1px solid #eee0e8;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 16px 44px rgba(80, 30, 55, .08);
+}
+
+.admin-card h2 {
+  margin: 0 0 20px;
+  font-size: 22px;
+}
+
+.admin-subtitle {
+  margin-top: 34px !important;
+}
+
+.checkbox-label {
+  display: flex !important;
+  align-items: center;
+  gap: 9px !important;
+  min-height: 48px;
+}
+
+.checkbox-label input {
+  width: 20px;
+  min-height: 20px;
+  accent-color: var(--accent);
+}
+
+.admin-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid #e7e7e7;
+  border-radius: 8px;
+}
+
+.admin-categories legend {
+  padding: 0 6px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.admin-categories .checkbox-label {
+  min-height: 36px;
+  font-weight: 500;
+}
+
+.admin-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin-button-ghost {
+  border-color: #d8d8d8;
+  background: #fff;
+  color: #444;
+}
+
+.admin-category-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.admin-category-list,
+.admin-product-list {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-category-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid #f0e3ea;
+  border-radius: 8px;
+}
+
+.admin-category-list button,
+.admin-product-actions button {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid #e3c4d3;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--tertiary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-category-list button:hover,
+.admin-product-actions button:hover {
+  background: #fdf2f7;
+}
+
+.admin-product-list li {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid #f0e3ea;
+  border-radius: 12px;
+}
+
+.admin-product-list li.admin-product-editing {
+  border-color: var(--accent);
+  background: #fdf6fa;
+}
+
+.admin-product-list img {
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #f5f5f5;
+}
+
+.admin-product-info {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.admin-product-info strong {
+  overflow-wrap: anywhere;
+}
+
+.admin-product-info span {
+  color: #666;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.admin-product-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.admin-note {
+  margin: 18px 0 0;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-head {
+    align-items: start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 640px) {
+  .auth-page {
+    padding: 28px 16px 56px;
+  }
+
+  .auth-card {
+    padding: 26px 20px;
+  }
+
+  .auth-card h1 {
+    font-size: 26px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-page {
+    padding: 28px 16px 56px;
+  }
+
+  .admin-head h1 {
+    font-size: 30px;
+  }
+
+  .admin-card {
+    padding: 20px 16px;
+  }
+
+  .admin-product-list li {
+    grid-template-columns: 56px 1fr;
+  }
+
+  .admin-product-list img {
+    width: 56px;
+    height: 56px;
+  }
+
+  .admin-product-actions {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .admin-product-actions button {
+    min-height: 44px;
+  }
+
+  .account-greeting {
+    display: none;
+  }
+}

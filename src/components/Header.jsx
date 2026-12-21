@@ -1,11 +1,11 @@
 /**
- * Cabeçalho da loja: busca, conta (demonstrativa), sacola e navegação.
+ * Cabeçalho da loja: busca, conta, sacola e navegação.
  *
- * É um componente controlado: busca, sacola e rota vivem no App e chegam por
- * props; aqui ficam só os estados visuais do próprio cabeçalho (menu mobile
- * e busca mobile abertos). Cadastro, login e pedidos não existem de verdade
- * nesta loja demonstrativa, então esses links mostram um aviso em vez de
- * navegar para páginas inexistentes.
+ * É um componente controlado: busca, sacola, rota e sessão vivem no App e
+ * chegam por props; aqui ficam só os estados visuais do próprio cabeçalho
+ * (menu mobile e busca mobile abertos). Sem sessão, os links levam para
+ * cadastro e login reais; com sessão, mostram o nome, o atalho para a área
+ * administrativa e o sair. Pedidos e pagamento seguem demonstrativos.
  */
 import { useState } from 'react'
 import { colorName, formatPrice } from '../data/products'
@@ -29,6 +29,8 @@ export default function Header({
   setCartOpen,
   updateQuantity,
   removeFromCart,
+  session,
+  onLogout,
 }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
@@ -75,14 +77,18 @@ export default function Header({
           </form>
           <div className="header-actions">
             <div className="account-links">
-              <a className="account-link" href="/cadastro" onClick={(event) => {
-                event.preventDefault()
-                setNotice('Loja de demonstração: o cadastro ainda não está disponível.')
-              }}>Cadastre-se</a>
-              <a className="account-login" href="/login" onClick={(event) => {
-                event.preventDefault()
-                setNotice('Loja de demonstração: o login ainda não está disponível.')
-              }}>Entrar</a>
+              {session ? (
+                <>
+                  <span className="account-greeting">Olá, {session.user.firstname}</span>
+                  <a className="account-link" href="/admin" onClick={(event) => handleNavigate(event, '/admin')}>Admin</a>
+                  <button className="account-login account-logout" type="button" onClick={onLogout}>Sair</button>
+                </>
+              ) : (
+                <>
+                  <a className="account-link" href="/cadastro" onClick={(event) => handleNavigate(event, '/cadastro')}>Cadastre-se</a>
+                  <a className="account-login" href="/login" onClick={(event) => handleNavigate(event, '/login')}>Entrar</a>
+                </>
+              )}
             </div>
             <button
               className="icon-button mobile-search-button"
@@ -179,14 +185,20 @@ export default function Header({
             setMenuOpen(false)
           }}>Meus Pedidos</a>
           <div className="mobile-nav-account">
-            <button type="button" onClick={() => {
-              setNotice('Loja de demonstração: o cadastro ainda não está disponível.')
-              setMenuOpen(false)
-            }}>Cadastre-se</button>
-            <button type="button" onClick={() => {
-              setNotice('Loja de demonstração: o login ainda não está disponível.')
-              setMenuOpen(false)
-            }}>Entrar</button>
+            {session ? (
+              <>
+                <button type="button" onClick={(event) => handleNavigate(event, '/admin')}>Área administrativa</button>
+                <button type="button" onClick={() => {
+                  setMenuOpen(false)
+                  onLogout()
+                }}>Sair ({session.user.firstname})</button>
+              </>
+            ) : (
+              <>
+                <button type="button" onClick={(event) => handleNavigate(event, '/cadastro')}>Cadastre-se</button>
+                <button type="button" onClick={(event) => handleNavigate(event, '/login')}>Entrar</button>
+              </>
+            )}
           </div>
         </nav>
       </header>

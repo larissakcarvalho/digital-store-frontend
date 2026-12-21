@@ -49,6 +49,8 @@ Loja virtual demonstrativa desenvolvida com React e Vite, com layout adaptável 
 - **Detalhes do produto (`/product/:id` ou `/produto/:id`):** galeria, seleção de tamanho e cor, quantidade e botão de compra.
 - **Sacola:** itens adicionados, alteração de quantidades e subtotal.
 - **Navegação adaptável:** menu, busca e filtros em painéis móveis.
+- **Conta (`/login` e `/cadastro`):** cadastro e login reais na API, com sessão guardada só na aba do navegador.
+- **Área administrativa (`/admin`):** criar, editar e excluir produtos e categorias do catálogo. Só salva quem a API reconhece como administrador (e-mail em `ADMIN_EMAILS` no servidor); conta comum recebe o aviso de acesso negado.
 
 ## Integração com API
 
@@ -61,9 +63,9 @@ O adaptador em `src/services/productApi.js` converte a resposta do backend para 
 
 Em desenvolvimento, o Vite encaminha `/api` para a API publicada para evitar bloqueios de CORS. Para apontar a aplicação a outro ambiente, defina `VITE_API_URL` antes de iniciar ou compilar o Vite (por exemplo, `http://localhost:3000`). Sem essa configuração, a compilação de produção utiliza `https://backend-store-projeto.vercel.app`.
 
-Se a API estiver indisponível, a loja informa o problema e continua com os produtos locais de demonstração de `src/data/products.js`, oferecendo uma opção para tentar novamente. Imagens remotas e fontes tipográficas também dependem de conexão com a internet. A integração é somente de leitura e não realiza pedidos.
+Se a API estiver indisponível, a loja informa o problema e continua com os produtos locais de demonstração de `src/data/products.js`, oferecendo uma opção para tentar novamente. Imagens remotas e fontes tipográficas também dependem de conexão com a internet. A vitrine lê o catálogo; a escrita acontece só na área administrativa autenticada. Pedidos não são realizados.
 
-A aplicação não integra autenticação ou processamento real de pagamentos; cadastro, login e compra são demonstrativos.
+A autenticação é real (JWT da API) e a área administrativa altera o catálogo publicado quando a conta é administradora. Pagamento e pedidos continuam demonstrativos: a sacola não gera compra.
 
 ### Publicação e validação da integração
 
