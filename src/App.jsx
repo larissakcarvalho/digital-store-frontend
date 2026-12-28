@@ -13,19 +13,23 @@
  * temporários (toast). Páginas e componentes recebem tudo por props, sem
  * estado global externo, o que mantém o fluxo de dados fácil de seguir.
  */
-import { useEffect, useMemo, useState } from 'react'
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 import { categories as localCategories, products as localProducts } from './data/products'
 import { fetchCatalogProducts } from './services/productApi'
-import CatalogPage from './pages/CatalogPage.jsx'
 import Footer from './components/Footer.jsx'
 import Header from './components/Header.jsx'
-import HomePage from './pages/HomePage.jsx'
 import InstitutionalPage, { institutionalPaths, institutionalTitles } from './pages/InstitutionalPage.jsx'
-import ProductPage from './pages/ProductPage.jsx'
 import Layout from './pages/Layout.jsx'
-import AuthPage from './pages/AuthPage.jsx'
-import AdminPage from './pages/AdminPage.jsx'
 import { clearSession, loadSession, saveSession } from './services/authApi'
+import { refreshCartItems, safeReturnTo, sanitizeCartItems } from './services/session'
+
+// Páginas sob demanda (code splitting): quem só abre a home não baixa
+// admin, login, catálogo e detalhe no primeiro carregamento.
+const CatalogPage = lazy(() => import('./pages/CatalogPage.jsx'))
+const HomePage = lazy(() => import('./pages/HomePage.jsx'))
+const ProductPage = lazy(() => import('./pages/ProductPage.jsx'))
+const AuthPage = lazy(() => import('./pages/AuthPage.jsx'))
+const AdminPage = lazy(() => import('./pages/AdminPage.jsx'))
 import './App.css'
 
 /**
@@ -50,9 +54,8 @@ function App() {
   const [cartItems, setCartItems] = useState(() => {
     try {
       const saved = JSON.parse(window.localStorage.getItem('digital-store.cart.v1') || '[]')
-      return Array.isArray(saved)
-        ? saved.filter((item) => item?.key && item?.product?.id && item.quantity > 0)
-        : []
+      // Validação item a item: sacola corrompida/adulterada não quebra a tela.
+      return sanitizeCartItems(saved)
     } catch {
       return []
     }
@@ -171,7 +174,10 @@ function App() {
   // página institucional, nem home. As institucionais precisam entrar nesta
   // conta: sem isso, elas renderizavam certo, mas caíam no título de
   // "Página não encontrada" (e no tratamento de erro) por exclusão.
-  const isNotFound = !isCatalog && !selectedProduct && !institutionalTitle && !isLogin && !isRegister && !isAdmin && routePath !== '/'
+  // Link direto de produto que só existe na API: enquanto o catálogo carrega,
+  // é "carregando", não 404 momentâneo.
+  const isProductLoading = Boolean(productId) && !selectedProduct && catalogState.status === 'loading'
+  const isNotFound = !isCatalog && !selectedProduct && !isProductLoading && !institutionalTitle && !isLogin && !isRegister && !isAdmin && routePath !== '/'
 
   useEffect(() => {
     const base = 'Digital Store'
@@ -193,6 +199,53 @@ function App() {
             ? `${institutionalTitle} | ${base}`
             : `${base} | Seu próximo passo começa aqui`
   }, [institutionalTitle, isAdmin, isCatalog, isLogin, isNotFound, isRegister, selectedProduct])
+
+  useEffect(() => {
+    // SEO de SPA: canonical e robots acompanham a rota em vez de apontarem
+    // sempre para a home. Admin/login/cadastro/404 levam noindex.
+    const canonical = document.querySelector('link[rel="canonical"]')
+    if (canonical) canonical.href = `${window.location.origin}${routePath === '/' ? '/' : routePath}`
+    let robots = document.querySelector('meta[name="robots"]')
+    if (!robots) {
+      robots = document.createElement('meta')
+      robots.name = 'robots'
+      document.head.appendChild(robots)
+    }
+    robots.content = isAdmin || isLogin || isRegister || isNotFound ? 'noindex, nofollow' : 'index, follow'
+    const ogUrl = document.querySelector('meta[property="og:url"]')
+    if (ogUrl) ogUrl.content = `${window.location.origin}${routePath}`
+  }, [isAdmin, isLogin, isNotFound, isRegister, routePath])
+
+  // Preço da sacola acompanha o catálogo atual (sem preço congelado antigo).
+  useEffect(() => {
+    setCartItems((items) => refreshCartItems(items, products))
+  }, [products])
+
+  // Escape fecha a sacola de qualquer lugar da página.
+  useEffect(() => {
+    if (!cartOpen) return undefined
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setCartOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [cartOpen])
+
+  // Na troca de rota, o foco vai para o título da nova página (leitor de
+  // tela e teclado não ficam presos no link clicado). A primeira carga é
+  // poupada para não roubar o foco de quem acabou de abrir o site.
+  const firstRouteRef = useRef(true)
+  useEffect(() => {
+    if (firstRouteRef.current) {
+      firstRouteRef.current = false
+      return
+    }
+    const heading = document.querySelector('main h1')
+    if (heading) {
+      heading.setAttribute('tabindex', '-1')
+      heading.focus({ preventScroll: true })
+    }
+  }, [routePath])
 
   // A busca vira parâmetro na URL do catálogo (filter) em vez de estado
   // escondido: assim o resultado pode ser compartilhado, recarregado e
@@ -292,7 +345,7 @@ function App() {
       mode={isRegister ? 'register' : 'login'}
       navigate={navigate}
       onAuthenticated={handleAuthenticated}
-      returnTo={returnTo.startsWith('/') ? returnTo : ''}
+      returnTo={safeReturnTo(returnTo)}
     />
   ) : isAdmin ? (
     session ? (
@@ -331,6 +384,12 @@ function App() {
       addToCart={addToCart}
       setNotice={setNotice}
     />
+  ) : isProductLoading ? (
+    <section className="not-found" role="status" aria-live="polite">
+      <span className="eyebrow">CARREGANDO</span>
+      <h1>Buscando este produto...</h1>
+      <p>Conectando ao catálogo para abrir o produto do link.</p>
+    </section>
   ) : institutionalPaths.includes(routePath) ? (
     <InstitutionalPage path={routePath} navigate={navigate} />
   ) : routePath === '/' ? (
@@ -374,7 +433,7 @@ function App() {
         )}
       </div>
       )}
-      {page}
+      <Suspense fallback={<p role="status">Carregando página...</p>}>{page}</Suspense>
     </Layout>
   )
 }

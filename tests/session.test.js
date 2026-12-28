@@ -6,10 +6,14 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import {
+  compareByRating,
   decodeTokenPayload,
   formatPriceInput,
   isTokenUsable,
   parsePriceInput,
+  refreshCartItems,
+  safeReturnTo,
+  sanitizeCartItems,
   slugify,
 } from '../src/services/session.js'
 
@@ -41,6 +45,10 @@ describe('isTokenUsable', () => {
     assert.equal(isTokenUsable(fakeToken({ sub: '1', exp: 900 }), 1000), false)
     assert.equal(isTokenUsable(fakeToken({ exp: 2000 }), 1000), false)
   })
+
+  it('recusa token sem exp (sessão sem prazo não vale)', () => {
+    assert.equal(isTokenUsable(fakeToken({ sub: '1' }), 1000), false)
+  })
 })
 
 describe('slugify', () => {
@@ -65,5 +73,43 @@ describe('parsePriceInput', () => {
 
   it('formata de volta com vírgula', () => {
     assert.equal(formatPriceInput(199.9), '199,90')
+  })
+})
+
+describe('safeReturnTo', () => {
+  it('aceita caminho interno e recusa outra origem disfarçada', () => {
+    assert.equal(safeReturnTo('/admin'), '/admin')
+    assert.equal(safeReturnTo('/produtos?categoria=Tenis'), '/produtos?categoria=Tenis')
+    assert.equal(safeReturnTo('//outro-site.example'), '')
+    assert.equal(safeReturnTo('/\\outro-site.example'), '')
+    assert.equal(safeReturnTo('https://outro-site.example'), '')
+    assert.equal(safeReturnTo(null), '')
+  })
+})
+
+describe('sacola restaurada', () => {
+  it('descarta item corrompido/adulterado e mantém o válido', () => {
+    const items = sanitizeCartItems([
+      { key: 'a', product: { id: '1', name: 'Tênis', price: 100, image: '/x.jpg' }, quantity: 2 },
+      { key: 'b', product: { id: '2', name: { mal: true }, price: 'caro', image: '' }, quantity: 1 },
+      { key: 'c', product: { id: '3', name: 'Meia', price: 10, image: '' }, quantity: 9999 },
+      'lixo',
+    ])
+    assert.equal(items.length, 1)
+    assert.equal(items[0].quantity, 2)
+  })
+
+  it('atualiza preço congelado a partir do catálogo atual', () => {
+    const items = [{ key: 'a', product: { id: '1', name: 'Tênis', price: 100, image: '/x.jpg' }, quantity: 1 }]
+    const refreshed = refreshCartItems(items, [{ id: '1', name: 'Tênis', price: 80, image: '/x.jpg' }])
+    assert.equal(refreshed[0].product.price, 80)
+    assert.equal(refreshCartItems(items, []), items)
+  })
+})
+
+describe('compareByRating', () => {
+  it('produto sem avaliação (API) vai para o fim', () => {
+    const sorted = [{ rating: null }, { rating: 4.5 }, { rating: 3 }].sort(compareByRating)
+    assert.deepEqual(sorted.map((item) => item.rating), [4.5, 3, null])
   })
 })

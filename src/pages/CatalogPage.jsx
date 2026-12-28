@@ -7,7 +7,8 @@
  * acontece no cliente sobre o catálogo já carregado, o que mantém a resposta
  * imediata sem novas chamadas à API a cada clique.
  */
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { compareByRating } from '../services/session'
 import FilterGroup from '../components/FilterGroup.jsx'
 import Icon from '../components/Icon.jsx'
 import ProductListing from '../components/ProductListing.jsx'
@@ -41,7 +42,7 @@ export default function CatalogPage({ products, categories, selectedCategory, se
     const normalizedSearch = normalizeText(searchTerm)
     const matching = products.filter((product) => {
       const matchesCategory = selectedCategory === 'Todos' || product.category === selectedCategory || product.type === selectedCategory
-      const matchesSearch = !normalizedSearch || normalizeText(`${product.name} ${product.category} ${product.type}`).includes(normalizedSearch)
+      const matchesSearch = !normalizedSearch || normalizeText(`${product.name} ${product.category} ${product.type} ${product.description || ''}`).includes(normalizedSearch)
       const matchesPrice = priceRanges.length === 0 || priceRanges.some((range) => {
         const option = priceOptions.find((priceOption) => priceOption.value === range)
         const aboveMinimum = option?.minExclusive
@@ -53,7 +54,7 @@ export default function CatalogPage({ products, categories, selectedCategory, se
     })
     if (sortBy === 'price-low') return [...matching].sort((a, b) => a.price - b.price)
     if (sortBy === 'price-high') return [...matching].sort((a, b) => b.price - a.price)
-    if (sortBy === 'rating') return [...matching].sort((a, b) => b.rating - a.rating)
+    if (sortBy === 'rating') return [...matching].sort(compareByRating)
     return matching
   }, [products, selectedCategory, searchTerm, sortBy, priceRanges])
 
@@ -65,6 +66,20 @@ export default function CatalogPage({ products, categories, selectedCategory, se
         : [...selected, range],
     )
   }
+
+  const filterButtonRef = useRef(null)
+  // Escape fecha a gaveta de filtros e devolve o foco ao botão Filtrar.
+  useEffect(() => {
+    if (!mobileFilters) return undefined
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMobileFilters(false)
+        filterButtonRef.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [mobileFilters])
 
   const heading = searchTerm
     ? `Resultados para “${searchTerm}”`
@@ -83,6 +98,7 @@ export default function CatalogPage({ products, categories, selectedCategory, se
       </div>
       <div className="catalog-toolbar">
         <button
+          ref={filterButtonRef}
           type="button"
           className="filter-toggle"
           aria-expanded={mobileFilters}

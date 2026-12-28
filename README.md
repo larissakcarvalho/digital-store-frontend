@@ -56,8 +56,8 @@ Loja virtual demonstrativa desenvolvida com React e Vite, com layout adaptável 
 
 O catálogo consulta a API própria em `https://backend-store-projeto.vercel.app`:
 
-- `GET /v1/product/search?limit=-1` carrega todos os produtos habilitados.
-- `GET /v1/category/search?limit=-1` carrega as categorias.
+- `GET /v1/product/search?limit=100` carrega os produtos habilitados (teto de paginação da API).
+- `GET /v1/category/search?limit=100` carrega as categorias.
 
 O adaptador em `src/services/productApi.js` converte a resposta do backend para o formato usado pelos componentes da loja: as categorias são resolvidas pelos IDs; `price` e `price_with_discount` alimentam os preços atual e original; as imagens e opções são extraídas das associações de produto. Caminhos de imagem servidos pelo backend em `/media/` são convertidos em URLs absolutas. Busca por texto, categoria, preço e ordenação são aplicadas no cliente aos dados carregados.
 
