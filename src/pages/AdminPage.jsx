@@ -18,6 +18,7 @@ import {
   deleteCategory,
   deleteProduct,
   fetchAdminCatalog,
+  updateCategory,
   updateProduct,
 } from '../services/authApi'
 import { formatPriceInput, parsePriceInput, slugify } from '../services/session'
@@ -36,6 +37,9 @@ const emptyForm = {
   categoryIds: [],
   imageUrl: '',
   originalImageUrl: '',
+  originalImageIds: [],
+  options: [],
+  originalOptionIds: [],
 }
 
 function formFromProduct(product) {
@@ -53,6 +57,17 @@ function formFromProduct(product) {
     categoryIds: product.category_ids || [],
     imageUrl: product.images?.[0]?.content || '',
     originalImageUrl: product.images?.[0]?.content || '',
+    originalImageIds: (product.images || []).map((image) => image.id),
+    // Opções editáveis: título, tipo e valores separados por vírgula.
+    options: (product.options || []).map((option) => ({
+      id: option.id,
+      title: option.title || '',
+      type: option.type || 'text',
+      shape: option.shape || 'square',
+      radius: option.radius || 0,
+      valuesText: (option.values || []).join(', '),
+    })),
+    originalOptionIds: (product.options || []).map((option) => option.id),
   }
 }
 
@@ -61,19 +76,22 @@ export default function AdminPage({ session, navigate, onCatalogChanged, onSessi
   const [loading, setLoading] = useState(true)
   const [form, setForm] = useState(emptyForm)
   const [categoryName, setCategoryName] = useState('')
+  const [editingCategory, setEditingCategory] = useState(null)
   const [feedback, setFeedback] = useState('')
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
 
   const load = useCallback(async () => {
+    setLoading(true)
     try {
-      setCatalog(await fetchAdminCatalog())
+      setCatalog(await fetchAdminCatalog(session.token))
+      setError('')
     } catch (requestError) {
       setError(requestError.message)
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [session.token])
 
   useEffect(() => {
     load()
@@ -130,6 +148,43 @@ export default function AdminPage({ session, navigate, onCatalogChanged, onSessi
     }))
   }
 
+  const updateOption = (index, field, value) => {
+    setForm((current) => ({
+      ...current,
+      options: current.options.map((option, position) => (
+        position === index ? { ...option, [field]: value } : option
+      )),
+    }))
+  }
+  const addOption = () => {
+    setForm((current) => ({
+      ...current,
+      options: [...current.options, { title: '', type: 'text', shape: 'square', radius: 0, valuesText: '' }],
+    }))
+  }
+  const removeOption = (index) => {
+    setForm((current) => ({
+      ...current,
+      options: current.options.filter((_, position) => position !== index),
+    }))
+  }
+
+  const submitCategoryEdit = async (event) => {
+    event.preventDefault()
+    if (!editingCategory) return
+    const name = editingCategory.name.trim()
+    if (!name) return
+    const saved = await runWrite(
+      () => updateCategory(session.token, editingCategory.id, {
+        name,
+        slug: slugify(name),
+        use_in_menu: editingCategory.use_in_menu,
+      }),
+      'Categoria atualizada.',
+    )
+    if (saved) setEditingCategory(null)
+  }
+
   const submitProduct = async (event) => {
     event.preventDefault()
     const price = parsePriceInput(form.price)
@@ -160,10 +215,42 @@ export default function AdminPage({ session, navigate, onCatalogChanged, onSessi
       description: form.description.trim(),
       category_ids: form.categoryIds,
     }
-    // Imagem só entra quando a URL muda: reenviar a mesma criaria uma
-    // cópia da foto a cada salvamento, e campo vazio preserva as atuais.
-    if (form.imageUrl.trim() && form.imageUrl.trim() !== form.originalImageUrl) {
-      payload.images = [{ content: form.imageUrl.trim() }]
+    // Trocar a imagem SUBSTITUI a atual (antes só adicionava outra e a
+    // antiga ficava na galeria); limpar o campo remove as imagens.
+    const nextImageUrl = form.imageUrl.trim()
+    if (nextImageUrl !== form.originalImageUrl) {
+      if (nextImageUrl) {
+        payload.images = [
+          ...(form.originalImageIds.length
+            ? [{ id: form.originalImageIds[0], content: nextImageUrl }]
+            : [{ content: nextImageUrl }]),
+          ...form.originalImageIds.slice(1).map((id) => ({ id, deleted: true })),
+        ]
+      } else {
+        payload.images = form.originalImageIds.map((id) => ({ id, deleted: true }))
+      }
+    }
+    // Opções: as da tela valem; opção original que saiu da tela é excluída.
+    const optionPayload = form.options
+      .filter((option) => option.title.trim())
+      .map((option) => ({
+        ...(option.id ? { id: option.id } : {}),
+        title: option.title.trim(),
+        type: option.type,
+        shape: option.shape || 'square',
+        radius: option.radius || 0,
+        values: option.valuesText.split(',').map((value) => value.trim()).filter(Boolean),
+      }))
+    const keptOptionIds = new Set(optionPayload.map((option) => option.id).filter(Boolean))
+    payload.options = [
+      ...optionPayload,
+      ...form.originalOptionIds
+        .filter((id) => !keptOptionIds.has(id))
+        .map((id) => ({ id, deleted: true })),
+    ]
+    if (payload.options.some((option) => !option.deleted && !option.values.length)) {
+      setError('Cada opção precisa de ao menos um valor (separados por vírgula).')
+      return
     }
 
     const saved = await runWrite(
@@ -230,7 +317,20 @@ export default function AdminPage({ session, navigate, onCatalogChanged, onSessi
       </div>
 
       {feedback && <p className="form-success" role="status">{feedback}</p>}
-      {error && <p className="form-error" role="alert">{error}</p>}
+      {error && (
+        <p className="form-error" role="alert">
+          {error}{' '}
+          <button type="button" onClick={load} disabled={loading}>
+            Tentar novamente
+          </button>
+        </p>
+      )}
+      {catalog.restricted && (
+        <p className="admin-note" role="status">
+          Sua conta não é administradora: a lista mostra só os produtos públicos
+          e salvar será recusado pela API.
+        </p>
+      )}
 
       <div className="admin-grid">
         <div className="admin-card">
@@ -293,8 +393,47 @@ export default function AdminPage({ session, navigate, onCatalogChanged, onSessi
                 value={form.imageUrl}
                 onChange={updateField('imageUrl')}
               />
-              <small>{form.id ? 'Deixe como está para manter a imagem atual.' : 'Opcional, mas produto sem imagem não aparece na vitrine.'}</small>
+              <small>{form.id ? 'Trocar a URL substitui a imagem atual; limpar o campo remove a imagem.' : 'Opcional, mas produto sem imagem não aparece na vitrine.'}</small>
             </label>
+            <fieldset className="admin-categories">
+              <legend>Opções (tamanhos, cores)</legend>
+              {form.options.map((option, index) => (
+                <div key={option.id || `nova-${index}`} className="admin-option-row">
+                  <label>
+                    Título da opção
+                    <input
+                      value={option.title}
+                      placeholder="Ex.: Tamanho"
+                      onChange={(event) => updateOption(index, 'title', event.target.value)}
+                    />
+                  </label>
+                  <label>
+                    Tipo
+                    <select
+                      value={option.type}
+                      onChange={(event) => updateOption(index, 'type', event.target.value)}
+                    >
+                      <option value="text">Texto</option>
+                      <option value="color">Cor</option>
+                    </select>
+                  </label>
+                  <label>
+                    Valores (separados por vírgula)
+                    <input
+                      value={option.valuesText}
+                      placeholder="Ex.: P, M, G"
+                      onChange={(event) => updateOption(index, 'valuesText', event.target.value)}
+                    />
+                  </label>
+                  <button type="button" onClick={() => removeOption(index)} disabled={saving}>
+                    Remover opção
+                  </button>
+                </div>
+              ))}
+              <button type="button" onClick={addOption} disabled={saving}>
+                Adicionar opção
+              </button>
+            </fieldset>
             <fieldset className="admin-categories">
               <legend>Categorias</legend>
               {catalog.categories.map((category) => (
@@ -336,13 +475,43 @@ export default function AdminPage({ session, navigate, onCatalogChanged, onSessi
           <ul className="admin-category-list">
             {catalog.categories.map((category) => (
               <li key={category.id}>
-                <span>{category.name}</span>
+                <span>{category.name}{category.use_in_menu ? '' : ' (fora do menu)'}</span>
+                <button
+                  type="button"
+                  onClick={() => setEditingCategory({ ...category })}
+                  disabled={saving}
+                >
+                  Editar
+                </button>
                 <button type="button" onClick={() => removeCategory(category)} disabled={saving}>
                   Excluir
                 </button>
               </li>
             ))}
           </ul>
+          {editingCategory && (
+            <form className="admin-category-form" onSubmit={submitCategoryEdit}>
+              <input
+                aria-label="Nome da categoria"
+                value={editingCategory.name}
+                onChange={(event) => setEditingCategory({ ...editingCategory, name: event.target.value })}
+              />
+              <label className="checkbox-label">
+                <input
+                  type="checkbox"
+                  checked={Boolean(editingCategory.use_in_menu)}
+                  onChange={(event) => setEditingCategory({ ...editingCategory, use_in_menu: event.target.checked })}
+                />
+                No menu
+              </label>
+              <button className="button button-primary" type="submit" disabled={saving}>
+                Salvar categoria
+              </button>
+              <button type="button" onClick={() => setEditingCategory(null)} disabled={saving}>
+                Cancelar
+              </button>
+            </form>
+          )}
         </div>
 
         <div className="admin-card">
@@ -354,7 +523,7 @@ export default function AdminPage({ session, navigate, onCatalogChanged, onSessi
               {catalog.products.map((product) => (
                 <li key={product.id} className={form.id === product.id ? 'admin-product-editing' : ''}>
                   {product.images?.[0]?.content && (
-                    <img src={product.images[0].content.startsWith('/media/') ? `${API_BASE_URL}${product.images[0].content}` : product.images[0].content} alt="" />
+                    <img src={product.images[0].content.startsWith('/media/') ? `${API_BASE_URL}${product.images[0].content}` : product.images[0].content} alt="" width="64" height="64" loading="lazy" decoding="async" />
                   )}
                   <div className="admin-product-info">
                     <strong>{product.name}</strong>
@@ -380,12 +549,12 @@ export default function AdminPage({ session, navigate, onCatalogChanged, onSessi
                   </div>
                 </li>
               ))}
-              {!catalog.products.length && <li>Nenhum produto visível na API.</li>}
+              {!catalog.products.length && <li>Nenhum produto cadastrado na API.</li>}
             </ul>
           )}
           <p className="admin-note">
-            A lista mostra os produtos habilitados que a API expõe publicamente.
-            Produto salvo como oculto sai desta lista até ser reabilitado pela API.
+            A lista inclui produtos ocultos (marcados como "oculto"): dá para
+            editar, reabilitar marcando "Visível na loja" ou excluir por aqui.
           </p>
         </div>
       </div>

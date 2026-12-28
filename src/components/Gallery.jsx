@@ -54,6 +54,9 @@ export default function Gallery({
           className={`gallery-slide gallery-slide-${slideDirection}`}
           src={activeImage.src}
           alt={activeImage.alt}
+          width="1200"
+          height="800"
+          decoding="async"
           style={{ borderRadius: radius }}
         />
         {children}
@@ -89,7 +92,7 @@ export default function Gallery({
               aria-pressed={activeIndex === index}
               onClick={() => selectImage(index)}
             >
-              <img src={image.src} alt="" style={{ borderRadius: radius }} />
+              <img src={image.src} alt="" width="120" height="90" loading="lazy" decoding="async" style={{ borderRadius: radius }} />
             </button>
           ))}
         </div>

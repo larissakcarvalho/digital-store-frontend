@@ -7,7 +7,7 @@
  * cadastro e login reais; com sessão, mostram o nome, o atalho para a área
  * administrativa e o sair. Pedidos e pagamento seguem demonstrativos.
  */
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { colorName, formatPrice } from '../data/products'
 import Icon from './Icon.jsx'
 import Logo from './Logo.jsx'
@@ -34,6 +34,26 @@ export default function Header({
 }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
+  const menuButtonRef = useRef(null)
+  const cartButtonRef = useRef(null)
+  // Escape fecha menu/busca/sacola e devolve o foco ao botão que abriu.
+  useEffect(() => {
+    if (!menuOpen && !mobileSearchOpen && !cartOpen) return undefined
+    const onKeyDown = (event) => {
+      if (event.key !== 'Escape') return
+      if (cartOpen) {
+        setCartOpen(false)
+        cartButtonRef.current?.focus()
+      } else if (menuOpen) {
+        setMenuOpen(false)
+        menuButtonRef.current?.focus()
+      } else {
+        setMobileSearchOpen(false)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [cartOpen, menuOpen, mobileSearchOpen, setCartOpen])
   // Navegar sempre fecha menu e busca mobile: sem isso, a gaveta continuaria
   // aberta por cima da página nova no celular.
   const handleNavigate = (event, destination) => {
@@ -53,6 +73,7 @@ export default function Header({
       <header className="site-header">
         <div className={`header-main ${mobileSearchOpen ? 'mobile-search-open' : ''}`}>
           <button
+            ref={menuButtonRef}
             type="button"
             className="icon-button mobile-menu-button"
             aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
@@ -104,6 +125,7 @@ export default function Header({
             </button>
             <div className="cart-wrap">
               <button
+                ref={cartButtonRef}
                 type="button"
                 className="icon-button cart-button"
                 aria-label={cartCount === 1 ? 'Sacola, 1 item' : `Sacola, ${cartCount} itens`}
@@ -118,7 +140,7 @@ export default function Header({
                   compra" só avisa que o pagamento é demonstrativo; a sacola
                   permanece salva no navegador. */}
               {cartOpen && (
-                <div className="cart-popover">
+                <div className="cart-popover" role="dialog" aria-label="Sua sacola">
                   <div className="cart-popover-head">
                     <strong>Sua sacola</strong>
                     <button className="plain-icon" type="button" aria-label="Fechar sacola" onClick={() => setCartOpen(false)}>
@@ -132,7 +154,7 @@ export default function Header({
                       <div className="cart-items">
                         {cartItems.map((item) => (
                           <div className="cart-item" key={item.key}>
-                            <img src={item.product.image} alt="" />
+                            <img src={item.product.image} alt="" width="64" height="64" loading="lazy" decoding="async" />
                             <div className="cart-item-info">
                               <strong>{item.product.name}</strong>
                               {item.size && <span>Tamanho {item.size}</span>}

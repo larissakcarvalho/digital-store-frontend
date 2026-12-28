@@ -29,7 +29,7 @@
   justify-content: space-between;
   background: #1e1e1e;
   color: #f9f8f6;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: .035em;
 }
 
@@ -99,7 +99,7 @@
 }
 
 .search-form input::placeholder {
-  color: #777;
+  color: #595550;
 }
 
 .search-form:focus-within {
@@ -181,7 +181,7 @@
   border-radius: 50%;
   background: var(--accent);
   color: white;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -265,8 +265,8 @@
 }
 
 .cart-item-info > span {
-  color: #777;
-  font-size: 11px;
+  color: #595550;
+  font-size: 12px;
 }
 
 .cart-remove {
@@ -275,7 +275,7 @@
   background: transparent;
   color: #c92071;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   text-decoration: underline;
 }
@@ -398,7 +398,7 @@
 .eyebrow {
   display: block;
   color: var(--accent);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .19em;
 }
@@ -422,7 +422,7 @@
   padding: 7px 18px;
   background: #f8f3fa;
   color: #67536b;
-  font-size: 10px;
+  font-size: 12px;
   text-align: center;
 }
 
@@ -438,7 +438,7 @@
   background: transparent;
   color: inherit;
   cursor: pointer;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .hero-copy h1 span {
@@ -501,14 +501,14 @@
   align-items: center;
   gap: 11px;
   margin-top: 41px;
-  color: #77726c;
-  font-size: 10px;
+  color: #595550;
+  font-size: 12px;
   line-height: 1.5;
 }
 
 .hero-proof strong {
   color: #262626;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .proof-avatars {
@@ -778,7 +778,7 @@
 
 .benefit > div > span {
   color: #817d78;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 /*
@@ -832,7 +832,7 @@
   gap: 8px;
   padding-bottom: 5px;
   color: #4a4744;
-  font-size: 11px;
+  font-size: 12px;
   text-decoration: none;
 }
 
@@ -994,7 +994,7 @@
   gap: 6px;
   background: #fff;
   color: #252525;
-  font-size: 10px;
+  font-size: 12px;
   opacity: 0;
   transform: translateY(6px);
   transition: opacity .2s ease, transform .2s ease;
@@ -1039,7 +1039,7 @@
 .product-card-rating > span {
   margin-right: 4px;
   color: #de9a36;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .05em;
 }
 
@@ -1057,7 +1057,7 @@
 
 .card-price del {
   color: #a19c96;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .card-price strong {
@@ -1081,7 +1081,7 @@
   color: #333;
   cursor: pointer;
   font-family: inherit;
-  font-size: 10px;
+  font-size: 12px;
   transition: border-color .2s ease, color .2s ease;
 }
 
@@ -1185,7 +1185,7 @@
 .newsletter-section > div > p {
   margin-top: 9px;
   color: #76716b;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .newsletter-form {
@@ -1203,7 +1203,7 @@
   border-radius: 3px;
   outline-color: var(--accent);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .newsletter-form .button {
@@ -1244,7 +1244,7 @@
   max-width: 240px;
   margin-top: 17px;
   color: #b2b2b2;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
 }
 
@@ -1284,13 +1284,13 @@
 .footer-column strong {
   margin-bottom: 4px;
   color: #fff;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .footer-column a,
 .footer-column > span {
   color: #b4b4b4;
-  font-size: 10px;
+  font-size: 12px;
   text-decoration: none;
 }
 
@@ -1335,11 +1335,11 @@
   align-items: center;
   gap: 8px;
   color: #8a8580;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .breadcrumbs a {
-  color: #77716b;
+  color: #595550;
   text-decoration: none;
 }
 
@@ -1366,7 +1366,7 @@
 .results-count {
   padding-bottom: 4px;
   color: #85807a;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .catalog-toolbar {
@@ -1381,7 +1381,7 @@
   background: transparent;
   color: #3f3d39;
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .sort-control {
@@ -1493,7 +1493,7 @@
 
 .filter-note > span {
   color: #333;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 650;
 }
 
@@ -1548,7 +1548,7 @@
 
 .no-results p,
 .not-found p {
-  color: #77716b;
+  color: #595550;
   font-size: 12px;
 }
 
@@ -1682,7 +1682,7 @@
   gap: 7px;
   margin-top: 16px;
   color: #858078;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .rating-line strong {
@@ -1750,8 +1750,8 @@
 
 .installment-text {
   margin-top: 3px;
-  color: #77726c;
-  font-size: 10px;
+  color: #595550;
+  font-size: 12px;
 }
 
 /* Seletores de tamanho (quadrados) e cor (círculos) e erro de validação. */
@@ -1767,7 +1767,7 @@
 
 .size-title strong {
   color: #333;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .size-title button {
@@ -1777,7 +1777,7 @@
   color: var(--accent);
   cursor: pointer;
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1814,8 +1814,8 @@
 }
 
 .color-selector .size-title > span {
-  color: #77716b;
-  font-size: 10px;
+  color: #595550;
+  font-size: 12px;
 }
 
 .color-options {
@@ -1841,7 +1841,7 @@
 .field-error {
   margin-top: 8px;
   color: #bd2d41;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .add-actions {
@@ -1880,7 +1880,7 @@
 
 .shipping-info strong {
   color: #34312e;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .shipping-info span {
@@ -2202,7 +2202,7 @@
   }
 
   .benefit strong {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .benefit > div > span {
@@ -2288,7 +2288,7 @@
   }
 
   .product-name {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .product-badge {
@@ -2350,7 +2350,7 @@
   .newsletter-form .button {
     min-height: 43px;
     padding: 0 11px;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .footer-main {
@@ -2527,7 +2527,7 @@
     min-width: 0;
     flex: 1;
     padding: 0 10px;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .related-section {
@@ -2599,7 +2599,7 @@
   align-items: center;
   gap: 6px;
   color: var(--accent);
-  font-size: 11px;
+  font-size: 12px;
   text-decoration: none;
 }
 
@@ -2780,7 +2780,7 @@
   }
 
   .quick-category strong {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .categories-section {
@@ -3062,7 +3062,7 @@
 
 .auth-form small,
 .admin-form small {
-  color: #777;
+  color: #595550;
   font-weight: 400;
 }
 
@@ -3307,7 +3307,7 @@
 
 .admin-note {
   margin: 18px 0 0;
-  color: #777;
+  color: #595550;
   font-size: 13px;
   line-height: 1.6;
 }
@@ -3373,4 +3373,20 @@
   .account-greeting {
     display: none;
   }
+}
+
+/* Atalho "pular para o conteúdo": visível só ao receber foco por teclado. */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #262626;
+  color: #fff;
+  transition: top 0.2s ease;
+}
+.skip-link:focus-visible {
+  top: 12px;
 }

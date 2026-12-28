@@ -18,7 +18,7 @@ export default function ProductCard({ product, navigate, addToCart }) {
     <article className="product-card">
       <a className="product-card-image" href={productPath} onClick={(event) => navigate(event, productPath)}>
         {product.badge && <span className={`product-badge ${product.discount ? '' : 'badge-dark'}`}>{product.badge}</span>}
-        <img src={product.image} alt={product.name} loading="lazy" />
+        <img src={product.image} alt={product.name} width="600" height="600" loading="lazy" decoding="async" />
         <span className="quick-view">Ver produto <Icon name="arrow" size={16} /></span>
       </a>
       <div className="product-card-info">

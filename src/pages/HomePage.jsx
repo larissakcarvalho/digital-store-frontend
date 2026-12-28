@@ -137,7 +137,7 @@ export default function HomePage({ products, navigate, collectionLink, addToCart
           <a className="button button-light" href={collectionLink('Casual')} onClick={(event) => navigate(event, collectionLink('Casual'))}>Descobrir agora <Icon name="arrow" size={17} /></a>
         </div>
         <div className="promo-image">
-          <img src={products[2].image} alt="Tênis casual branco em fundo neutro" />
+          <img src={products[2].image} alt="Tênis casual branco em fundo neutro" width="800" height="600" loading="lazy" decoding="async" />
           <span>FEITO PARA<br />O SEU CAMINHO</span>
         </div>
       </section>
@@ -146,7 +146,7 @@ export default function HomePage({ products, navigate, collectionLink, addToCart
         <div>
           <span className="eyebrow">FICA A DICA</span>
           <h2>Novidades boas chegam por e-mail.</h2>
-          <p>Cadastre-se e receba novidades, lançamentos e condições especiais.</p>
+          <p>Formulário demonstrativo: nenhum e-mail é enviado ou guardado nesta loja de portfólio.</p>
         </div>
         <NewsletterForm />
       </section>
@@ -164,7 +164,7 @@ function Benefit({ icon, title, text }) {
 function CategoryTile({ title, note, image, href, navigate }) {
   return (
     <a className="category-tile" href={href} onClick={(event) => navigate(event, href)}>
-      <img src={image} alt="" loading="lazy" />
+      <img src={image} alt="" width="600" height="450" loading="lazy" decoding="async" />
       <span className="category-tile-overlay" />
       <span className="category-tile-copy"><small>{note}</small><strong>{title}</strong><span className="category-arrow"><Icon name="arrow" size={17} /></span></span>
     </a>
@@ -192,7 +192,7 @@ function NewsletterForm() {
   return (
     <form className="newsletter-form" onSubmit={submit}>
       {submitted ? (
-        <p className="newsletter-success" role="status">Pronto! Você receberá nossas novidades em breve.</p>
+        <p className="newsletter-success" role="status">Obrigada pelo interesse! Esta é uma loja demonstrativa, então nenhum cadastro foi enviado ou guardado.</p>
       ) : (
         <>
           <label className="visually-hidden" htmlFor="newsletter-email">Seu melhor e-mail</label>

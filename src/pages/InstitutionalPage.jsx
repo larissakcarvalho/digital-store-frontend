@@ -19,8 +19,8 @@ const pages = {
     eyebrow: 'INSTITUCIONAL',
     title: 'Política de privacidade',
     paragraphs: [
-      'Esta é uma loja de demonstração. Não coletamos dados pessoais, não processamos pagamentos e não compartilhamos informações com terceiros.',
-      'A única informação guardada é a sua sacola de compras, salva apenas no seu próprio navegador (localStorage) para você não perder os itens ao recarregar a página. Você pode apagá-la limpando os dados do navegador.',
+      'Esta é uma loja de demonstração e não processamos pagamentos. Se você criar conta, nome e e-mail ficam guardados na API do projeto e a senha é salva apenas como hash (nunca em texto puro); não compartilhamos essas informações com terceiros.',
+      'No seu navegador ficam: a sacola de compras (localStorage, para não perder os itens ao recarregar) e, enquanto a aba estiver aberta, o token de login e o perfil público da conta (sessionStorage; fechar a aba encerra a sessão). Você pode apagar tudo limpando os dados do navegador.',
     ],
   },
   '/termos': {

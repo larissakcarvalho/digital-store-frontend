@@ -30,18 +30,30 @@ export class ApiError extends Error {
  * sem rede, cai numa mensagem genérica sem detalhe técnico.
  */
 async function request(path, { method = 'GET', token, body } = {}) {
+  // Timeout de 12s (igual ao catálogo público): sem ele, login/salvar
+  // ficavam em "Aguarde.../Salvando..." para sempre se a API pendurasse.
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), 12000)
   let response
   try {
     response = await fetch(`${API_BASE_URL}${path}`, {
       method,
+      signal: controller.signal,
       headers: {
         ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
       ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
     })
-  } catch {
-    throw new ApiError('Não foi possível falar com a API agora. Tente novamente.', 0)
+  } catch (error) {
+    throw new ApiError(
+      error?.name === 'AbortError'
+        ? 'A API demorou demais para responder. Tente novamente.'
+        : 'Não foi possível falar com a API agora. Tente novamente.',
+      0,
+    )
+  } finally {
+    clearTimeout(timeout)
   }
 
   if (response.status === 204) return null
@@ -123,7 +135,17 @@ export async function register({ firstname, surname, email, password, confirmPas
       confirmPassword,
     },
   })
-  return login(email, password)
+  try {
+    return await login(email, password)
+  } catch (error) {
+    // A conta foi criada; só o login automático falhou (ex.: limite de
+    // tentativas). Dizer isso evita a pessoa cadastrar de novo e ouvir
+    // "e-mail já existe" sem entender.
+    throw new ApiError(
+      'Sua conta foi criada, mas o login automático falhou. Entre com seu e-mail e senha.',
+      error.status || 0,
+    )
+  }
 }
 
 /**
@@ -131,14 +153,25 @@ export async function register({ firstname, surname, email, password, confirmPas
  * a edição precisa dos campos como a API guarda — preço cheio, desconto,
  * estoque, habilitado e ids de categoria.
  */
-export async function fetchAdminCatalog() {
-  const [categoryData, productData] = await Promise.all([
-    request('/v1/category/search?limit=-1'),
-    request('/v1/product/search?limit=-1'),
-  ])
+export async function fetchAdminCatalog(token) {
+  // Lista admin inclui produtos ocultos (GET /v1/product/admin): pela busca
+  // pública, produto desabilitado sumia da tela sem volta. Conta comum
+  // recebe 403 nessa lista; nesse caso cai para a pública e marca
+  // restricted, para a tela explicar em vez de mostrar lista vazia.
+  const categoryData = await request('/v1/category/search?limit=100')
+  let productData
+  let restricted = false
+  try {
+    productData = await request('/v1/product/admin?limit=100', { token })
+  } catch (error) {
+    if (error.status !== 403 && error.status !== 404) throw error
+    restricted = true
+    productData = await request('/v1/product/search?limit=100')
+  }
   return {
     categories: Array.isArray(categoryData.data) ? categoryData.data : [],
     products: Array.isArray(productData.data) ? productData.data : [],
+    restricted,
   }
 }
 
@@ -156,6 +189,10 @@ export function deleteProduct(token, id) {
 
 export function createCategory(token, category) {
   return request('/v1/category', { method: 'POST', token, body: category })
+}
+
+export function updateCategory(token, id, category) {
+  return request(`/v1/category/${id}`, { method: 'PUT', token, body: category })
 }
 
 export function deleteCategory(token, id) {

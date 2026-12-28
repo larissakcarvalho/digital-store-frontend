@@ -93,15 +93,15 @@ function mapProduct(product, categoriesById) {
 /**
  * Busca o catálogo completo (categorias + produtos) em paralelo.
  *
- * limit=-1 pede todos os registros de uma vez porque a loja filtra e ordena
- * no cliente; paginar aqui exigiria outra experiência de navegação. Se a API
+ * limit=100 é o teto de paginação da API (antes limit=100 pedia a tabela
+ * inteira); a loja filtra e ordena no cliente sobre essa página. Se a API
  * responder sem nenhum produto aproveitável, isso é tratado como falha para
  * o App exibir o catálogo de demonstração em vez de uma loja vazia.
  */
 export async function fetchCatalogProducts(signal) {
   const [categoryData, productData] = await Promise.all([
-    fetchJson('/v1/category/search?limit=-1', signal),
-    fetchJson('/v1/product/search?limit=-1', signal),
+    fetchJson('/v1/category/search?limit=100', signal),
+    fetchJson('/v1/product/search?limit=100', signal),
   ])
   const categories = Array.isArray(categoryData.data) ? categoryData.data : []
   const products = Array.isArray(productData.data) ? productData.data : []

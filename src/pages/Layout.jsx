@@ -9,8 +9,10 @@
 export default function Layout({ header, children, footer, notice, overlayOpen, onDismissOverlay }) {
   return (
     <div className="store">
+      {/* Atalho para teclado/leitor de tela pular direto ao conteúdo. */}
+      <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
       {header}
-      <main>{children}</main>
+      <main id="conteudo" tabIndex={-1}>{children}</main>
       {footer}
       {notice && <div className="toast" role="status">{notice}</div>}
       {overlayOpen && (
