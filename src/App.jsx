@@ -214,7 +214,20 @@ function App() {
     robots.content = isAdmin || isLogin || isRegister || isNotFound ? 'noindex, nofollow' : 'index, follow'
     const ogUrl = document.querySelector('meta[property="og:url"]')
     if (ogUrl) ogUrl.content = `${window.location.origin}${routePath}`
-  }, [isAdmin, isLogin, isNotFound, isRegister, routePath])
+    // Descrição e título social acompanham a página (produto inclusive):
+    // sem isso, toda rota compartilhada/indexada parecia a home.
+    const descricao = selectedProduct
+      ? `${selectedProduct.name} na Digital Store: veja preço, tamanhos e cores disponíveis.`
+      : isCatalog
+        ? 'Catálogo da Digital Store: tênis, roupas e acessórios com filtro por categoria, preço e tamanho.'
+        : 'Digital Store: encontre tênis, roupas e acessórios com estilo, conforto e condições especiais.'
+    const metaDescricao = document.querySelector('meta[name="description"]')
+    if (metaDescricao) metaDescricao.content = descricao
+    const ogDescricao = document.querySelector('meta[property="og:description"]')
+    if (ogDescricao) ogDescricao.content = descricao
+    const ogTitulo = document.querySelector('meta[property="og:title"]')
+    if (ogTitulo) ogTitulo.content = document.title
+  }, [isAdmin, isCatalog, isLogin, isNotFound, isRegister, routePath, selectedProduct])
 
   // Preço da sacola acompanha o catálogo atual (sem preço congelado antigo).
   useEffect(() => {

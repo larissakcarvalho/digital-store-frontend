@@ -9,6 +9,7 @@
  * promete acesso admin — ela só mostra a resposta da API.
  */
 import { API_BASE_URL } from './productApi'
+import { coletarTodasAsPaginas } from './paginacao.js'
 import { decodeTokenPayload, isTokenUsable } from './session'
 
 const SESSION_KEY = 'digital-store.session.v1'
@@ -158,21 +159,25 @@ export async function fetchAdminCatalog(token) {
   // pública, produto desabilitado sumia da tela sem volta. Conta comum
   // recebe 403 nessa lista; nesse caso cai para a pública e marca
   // restricted, para a tela explicar em vez de mostrar lista vazia.
-  const categoryData = await request('/v1/category/search?limit=100')
-  let productData
+  // Todas as páginas são coletadas (100 por página): sem isso, o produto
+  // 101 em diante sumia do admin em silêncio.
+  const categories = await coletarTodasAsPaginas(
+    (pagina) => request(`/v1/category/search?limit=100&page=${pagina}`),
+  )
+  let products
   let restricted = false
   try {
-    productData = await request('/v1/product/admin?limit=100', { token })
+    products = await coletarTodasAsPaginas(
+      (pagina) => request(`/v1/product/admin?limit=100&page=${pagina}`, { token }),
+    )
   } catch (error) {
     if (error.status !== 403 && error.status !== 404) throw error
     restricted = true
-    productData = await request('/v1/product/search?limit=100')
+    products = await coletarTodasAsPaginas(
+      (pagina) => request(`/v1/product/search?limit=100&page=${pagina}`),
+    )
   }
-  return {
-    categories: Array.isArray(categoryData.data) ? categoryData.data : [],
-    products: Array.isArray(productData.data) ? productData.data : [],
-    restricted,
-  }
+  return { categories, products, restricted }
 }
 
 export function createProduct(token, product) {
