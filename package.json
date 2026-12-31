@@ -1,6 +1,7 @@
 {
   "name": "digital-store-frontend",
   "private": true,
+  "license": "MIT",
   "version": "1.0.0",
   "author": {
     "name": "Larissa Carvalho",

@@ -15,6 +15,7 @@
     <meta name="theme-color" content="#ffffff" />
     <meta name="description" content="Digital Store: encontre tênis, roupas e acessórios com estilo, conforto e condições especiais." />
     <meta name="author" content="Larissa Carvalho" />
+    <meta name="robots" content="index, follow" />
     <!-- URL canônica: aponta buscadores para o endereço oficial da loja,
          mesmo quando o link chega com parâmetros ou por um alias. -->
     <link rel="canonical" href="https://frontend-projeto-scne.vercel.app/" />
@@ -44,10 +45,35 @@
     <meta name="twitter:image" content="https://frontend-projeto-scne.vercel.app/home-slide-1.jpeg" />
     <meta name="twitter:image:alt" content="Sapato casual azul da coleção Digital Store" />
     <title>Digital Store | Seu próximo passo começa aqui</title>
+    <!-- Dados estruturados estáticos: buscador sem JavaScript lê quem é a
+         loja e onde fica o catálogo, mesmo sem renderizar a SPA. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Digital Store",
+        "url": "https://frontend-projeto-scne.vercel.app/",
+        "inLanguage": "pt-BR",
+        "author": { "@type": "Person", "name": "Larissa Carvalho" }
+      }
+    </script>
   </head>
   <body>
     <!-- Ponto de montagem do React: sem este elemento a aplicação não renderiza. -->
     <div id="root"></div>
+    <!-- Sem JavaScript (ou robô que não renderiza), a página ainda diz o
+         que é a loja e linka as rotas públicas principais. -->
+    <noscript>
+      <h1>Digital Store</h1>
+      <p>Loja virtual demonstrativa em React e Vite, desenvolvida por Larissa Carvalho a partir do projeto-base da Digital College. Ative o JavaScript para ver o catálogo.</p>
+      <nav>
+        <a href="/produtos">Produtos</a> ·
+        <a href="/sobre">Sobre</a> ·
+        <a href="/contato">Contato</a> ·
+        <a href="/entrega">Entrega</a> ·
+        <a href="/trocas">Trocas</a>
+      </nav>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

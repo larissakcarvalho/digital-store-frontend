@@ -10,6 +10,8 @@
  * dados locais de demonstração em src/data/products.js). Assim, páginas e
  * componentes não precisam saber se o produto veio da API ou do fallback.
  */
+import { coletarTodasAsPaginas } from './paginacao.js'
+
 export const API_BASE_URL = (import.meta.env.VITE_API_URL || (
   import.meta.env.DEV ? '/api' : 'https://backend-store-projeto.vercel.app'
 ))
@@ -93,18 +95,18 @@ function mapProduct(product, categoriesById) {
 /**
  * Busca o catálogo completo (categorias + produtos) em paralelo.
  *
- * limit=100 é o teto de paginação da API (antes limit=100 pedia a tabela
- * inteira); a loja filtra e ordena no cliente sobre essa página. Se a API
- * responder sem nenhum produto aproveitável, isso é tratado como falha para
- * o App exibir o catálogo de demonstração em vez de uma loja vazia.
+ * A API devolve no máximo 100 itens por página; coletarTodasAsPaginas
+ * segue buscando as próximas páginas até o total, para o produto 101 em
+ * diante não sumir da vitrine em silêncio. A loja continua filtrando e
+ * ordenando no cliente sobre o catálogo coletado. Se a API responder sem
+ * nenhum produto aproveitável, isso é tratado como falha para o App
+ * exibir o catálogo de demonstração em vez de uma loja vazia.
  */
 export async function fetchCatalogProducts(signal) {
-  const [categoryData, productData] = await Promise.all([
-    fetchJson('/v1/category/search?limit=100', signal),
-    fetchJson('/v1/product/search?limit=100', signal),
+  const [categories, products] = await Promise.all([
+    coletarTodasAsPaginas((pagina) => fetchJson(`/v1/category/search?limit=100&page=${pagina}`, signal)),
+    coletarTodasAsPaginas((pagina) => fetchJson(`/v1/product/search?limit=100&page=${pagina}`, signal)),
   ])
-  const categories = Array.isArray(categoryData.data) ? categoryData.data : []
-  const products = Array.isArray(productData.data) ? productData.data : []
   const categoriesById = new Map(categories.map((category) => [category.id, category]))
   const mappedProducts = products.map((product) => mapProduct(product, categoriesById)).filter(Boolean)
 
